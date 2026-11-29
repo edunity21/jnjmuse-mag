@@ -886,3 +886,22 @@ ol,ul{list-style:none}
 /* 03 시연 · 직접 해 보기 */
 .try-live{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px}
 .try-live span{font-size:13px;color:var(--mute)}
+
+/* 01 공개수업 영상 3편 (2026-11-29) */
+.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px;margin-top:16px}
+.film-item{margin:0}
+.film-item .yt{margin-top:0;aspect-ratio:16/9}
+.film-item .yt img.lb{position:relative;top:-6%;height:112%}
+.yt .blur-faces{position:absolute;left:0;right:0;bottom:0;height:52%;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);pointer-events:none}
+.film-item figcaption{display:flex;flex-direction:column;gap:2px;margin-top:9px;font-size:13px;line-height:1.5}
+.film-item figcaption b{font-size:15px;font-weight:900;color:#fff}
+.film-no{font-family:var(--en);font-weight:900;font-size:12px;letter-spacing:.08em;color:#a9c9b9}
+.film-meta{color:#bbb;font-size:12.5px}
+.film-item figcaption a{color:#fff;font-size:12.5px;margin-top:2px;text-decoration:underline;text-underline-offset:3px}
+.film-item.wide{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:end;border-top:1px solid #333;padding-top:18px}
+.film-item.wide figcaption{margin-top:0}
+@media (max-width:760px){
+  .film-grid{grid-template-columns:1fr;gap:20px}
+  .film-item.wide{grid-template-columns:1fr;gap:9px;padding-top:16px}
+}
+@media print{.film-item{break-inside:avoid}}
