@@ -905,3 +905,22 @@ ol,ul{list-style:none}
   .film-item.wide{grid-template-columns:1fr;gap:9px;padding-top:16px}
 }
 @media print{.film-item{break-inside:avoid}}
+
+/* 03 단계별 수업 매뉴얼 (2026-11-29) */
+.steps .step{min-height:52vh}
+.step-man{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);font-size:13.5px;line-height:1.65;color:#333}
+.step .step-man p{font-size:13.5px;color:#333}
+.step-man .sm-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:8px}
+.step .step-man .sm-meta span{font-size:12.5px;color:var(--mute)}
+.step-man .sm-meta b{font-family:var(--en);background:var(--point);color:#fff;font-size:11.5px;padding:2px 8px;letter-spacing:.02em}
+.step-man .sm-l{display:inline-block;font-weight:900;font-size:11.5px;color:var(--point);letter-spacing:.04em;margin-right:8px}
+.step-man ul{margin:4px 0 8px;padding:0;list-style:none}
+.step-man li{position:relative;padding-left:13px;margin:3px 0}
+.step-man li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;background:var(--point)}
+.step .step-man .sm-ask{background:var(--point-bg);padding:8px 11px;margin:9px 0 6px;color:var(--ink)}
+.step .step-man .sm-stuck{margin-top:6px}
+.step .step-man .sm-chk{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.steps-more{font-size:13.5px;color:var(--mute);margin-top:18px;padding:12px 14px;border:1px dashed #bbb}
+.steps-more a{color:var(--point);font-weight:700}
+@media (max-width:760px){.steps .step{min-height:0}.step-man{font-size:13px}}
+@media print{.step-man{break-inside:avoid}}
