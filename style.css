@@ -932,3 +932,20 @@ ol,ul{list-style:none}
 .qr-link{display:block;line-height:0;flex:none;cursor:pointer}
 .qr-link img{transition:transform .2s,box-shadow .2s}
 .qr-link:hover img,.qr-link:focus-visible img{transform:scale(1.04);box-shadow:0 0 0 3px var(--point)}
+
+/* 링크 허브 · QR (2026-11-29) */
+.qr-hub{margin-top:40px;border-top:3px solid var(--ink);padding-top:22px}
+.qh-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 24px;flex-wrap:wrap}
+.qh-head h3{font-size:22px;font-weight:900;margin:0}
+.qh-head p{font-size:13.5px;color:var(--mute);margin:0}
+.qr-hub h4{font-family:var(--en);font-size:12.5px;letter-spacing:.12em;color:var(--mute);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.qh-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.qh{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line2);padding:12px;transition:border-color .2s,transform .2s}
+.qh:hover,.qh:focus-visible{border-color:var(--point);transform:translateY(-2px)}
+.qh-code{display:block;width:100%;max-width:140px;aspect-ratio:1}
+.qh-code svg{display:block;width:100%;height:100%}
+.qh b{font-size:14px;font-weight:900;line-height:1.35;margin-top:8px}
+.qh-u{font-family:var(--mono);font-size:11px;color:var(--mute);word-break:break-all;line-height:1.4}
+@media (max-width:960px){.qh-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.qh-grid{grid-template-columns:repeat(2,1fr);gap:10px}.qh{padding:10px}}
+@media print{.qh{break-inside:avoid}}
