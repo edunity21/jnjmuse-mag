@@ -927,3 +927,8 @@ ol,ul{list-style:none}
 
 /* 2차 썸네일 흐림 영역 (2026-11-29) */
 .yt .blur-faces{height:46%}
+
+/* QR 링크 (2026-11-29) */
+.qr-link{display:block;line-height:0;flex:none;cursor:pointer}
+.qr-link img{transition:transform .2s,box-shadow .2s}
+.qr-link:hover img,.qr-link:focus-visible img{transform:scale(1.04);box-shadow:0 0 0 3px var(--point)}
