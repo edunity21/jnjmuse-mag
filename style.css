@@ -925,6 +925,5 @@ ol,ul{list-style:none}
 @media (max-width:760px){.steps .step{min-height:0}.step-man{font-size:13px}}
 @media print{.step-man{break-inside:avoid}}
 
-/* 08 공연 사진 금색 톤 · 2차 썸네일 흐림 영역 (2026-11-29) */
-#festival .stills img,#festival .photos img{filter:grayscale(1) sepia(.72) saturate(1.25) contrast(1.06) brightness(.97)}
+/* 2차 썸네일 흐림 영역 (2026-11-29) */
 .yt .blur-faces{height:46%}
