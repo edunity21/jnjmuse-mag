@@ -86,12 +86,6 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
 .pv-nav{display:flex;gap:8px;align-items:center}
 .pv-nav .pv-count{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-right:auto}
 .pv-side{display:flex;flex-direction:column;gap:10px;min-height:0}
-.pv-notes{flex:1;overflow:auto;background:rgba(255,255,255,.05);border-radius:10px;padding:16px 18px;font-size:var(--nf,22px);line-height:1.6}
-.pv-notes p{position:relative;margin-bottom:.55em;padding-left:1.05em}
-.pv-notes p::before{content:"●";position:absolute;left:0;top:.12em;color:#8DC63F;font-size:.62em}
-.pv-notes .none{opacity:.45;padding:0}
-.pv-notes .none::before{content:none}
-.pv-fs{display:flex;gap:6px;align-items:center}
 @media (max-width:860px){body.presenter .pv{grid-template-columns:1fr;height:auto}}
 @media (max-width:640px){#pvBtn,#fsBtn,.bar .sep,.hint{display:none}.bar{bottom:12px}.bar a,.bar button{padding:0 10px}}
 </style>
@@ -117,7 +111,7 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
   <button type="button" id="next" title="다음 (→, PageDown, 스페이스)" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <span class="sep"></span>
   <button type="button" id="gridBtn" title="전체 보기 (G)" aria-label="전체 보기"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
-  <button type="button" id="pvBtn" title="발표자 화면 새 창 (S)">발표자 화면</button>
+  <button type="button" id="pvBtn" title="발표자 화면 새 창 (S) · 지금·다음 슬라이드와 타이머">발표자 화면</button>
   <button type="button" id="fsBtn" title="전체 화면 (F, F5)">전체 화면</button>
 </nav>
 
@@ -133,7 +127,6 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
     <button type="button" class="pv-btn" id="pvReset">초기화</button>
     <span class="pv-clock" id="pvClock"></span>
     <span class="sp"></span>
-    <span class="pv-fs"><button type="button" class="pv-btn" id="nfMinus" aria-label="메모 글자 작게">가−</button><button type="button" class="pv-btn" id="nfPlus" aria-label="메모 글자 크게">가+</button></span>
     <button type="button" class="pv-btn" id="pvBlack">화면 끄기 B</button>
   </div>
   <div class="pv-cur">
@@ -148,8 +141,6 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
   <div class="pv-side">
     <span class="lbl">다음 화면</span>
     <div class="pv-frame" id="pvNextFrame"><img id="pvNextImg" alt=""><div class="end">마지막 슬라이드입니다</div></div>
-    <span class="lbl">발표 메모</span>
-    <div class="pv-notes" id="pvNotes"></div>
   </div>
 </section>
 
@@ -168,7 +159,6 @@ var TITLES=[
  '평가의 벽을 직접 만든 플랫폼으로 넘었습니다.',
  '185시간의 배움을 수업과 동료에게 돌려주었습니다.'
 ];
-var NOTES={"1":["먼저 인사드리겠습니다.","안녕하십니까.","'BRIDGE-AI, 디지털과 교육 사이에 다리를 놓습니다'라는 주제로 말씀드리겠습니다."],"2":[],"3":["잠시 음악 수업이 한창인 교실을 떠올려 주시기 바랍니다.","개인 레슨으로 악보가 익숙한 A그룹과, 학교 수업이 음악 경험의 전부인 B그룹이 함께 있습니다.","B그룹의 악보 두려움은 소극적인 참여로, 다시 더 큰 격차로 이어집니다.","그래서 고민했습니다.","악보와 연주의 부담 없이, 음악적 상상력만으로 모두가 참여하는 수업은 불가능할까?"],"4":["해답은 AI 음악 창작이었습니다.","1학기에는 ME프로젝트로 나를 담은 뮤직에세이를,","2학기에는 WE프로젝트로 한 개 모둠이 한 막씩 맡아 학급 뮤지컬을 만들고 있습니다.","사전·사후 설문에서 창작 역량은 2.57에서 3.28로 올랐습니다."],"5":["뜻을 같이하는 음악 교사 모임이 도교육청 디지털수업평가연구회 10개 팀에 선정되었습니다.","회원 모두가 강사가 되어 매월 자기 학교 수업 모델을 발표하고, 지도안을 공유하며 확산하고 있습니다."],"6":["공개수업도 열었습니다.","7월에는 ME 프로젝트로 도 단위 공개수업을,","11월 2차 공개수업에서는 WE 프로젝트를 공개하며,","12월 수업나눔 페스타에서 이 모델을 도내 교사 연수로 넓힙니다."],"7":["한 교실의 실천이 학교와 연구회, 시·도로 퍼졌습니다.","수업 모델 2종과 공동 개발 자료 8종은 설정만 바꾸면 도교육청 AI 계정으로 어느 학교에서나 쓸 수 있습니다."],"8":["그런데 1학기에 쓴 AI 도구보다 나은 것이 벌써 나왔습니다.","그래서 도구보다 프롬프트를 다루는 능력을 가르칩니다.","AI 산출물을 그대로 평가하면 학생이 아니라 AI를 평가하게 됩니다.","음악 개념은 프롬프트 카드에 담고, 음원은 분석표로 비교하게 하며,","수정 이력에 가장 큰 평가 비중을 두었습니다."],"9":["구술 평가는 45분 안에 끝나지 않아 결국 과제형 평가가 되곤 합니다.","이 딜레마를 태블릿 실시간 영상 제출로 풀었습니다.","학생의 구술 발표가 태블릿 카메라에 그대로 담깁니다.","이렇게 개발한 웹 플랫폼이 여덟 종입니다."],"10":["올해 16개 과정, 185시간의 연수를 이수했습니다.","서울대 AIEDAP 마스터교원 연수에 이어,","지금은 도 교육연수원의 50시간 디지털전문가 과정을 밟고 있으며,","연수 이수 후에 곧바로 도내 디지털 연수 강사로 투입됩니다."]};
 var N=TITLES.length, V='20261203';
 function src(i){return 'slides/'+String(i+1).padStart(2,'0')+'.webp?v='+V;}
 
@@ -203,11 +193,6 @@ function render(instant){
     if(cur<N-1){nf.classList.remove('last');document.getElementById('pvNextImg').src=src(cur+1);document.getElementById('pvNextImg').alt=TITLES[cur+1];}
     else{nf.classList.add('last');document.getElementById('pvNextImg').removeAttribute('src');}
     document.getElementById('pvCount').textContent=(cur+1)+' / '+N;
-    var notes=NOTES[String(cur+1)]||[], box=document.getElementById('pvNotes');
-    box.innerHTML='';
-    if(!notes.length){var p=document.createElement('p');p.className='none';p.textContent='(이 슬라이드에는 메모가 없습니다)';box.appendChild(p);}
-    notes.forEach(function(t){var p=document.createElement('p');p.textContent=t;box.appendChild(p);});
-    box.scrollTop=0;
     var cf=document.getElementById('pvCurFrame');
     cf.classList.toggle('blk',blank==='black'); cf.classList.toggle('wht',blank==='white');
   }
@@ -367,11 +352,6 @@ if(PRESENTER){
   document.getElementById('pvPrev').onclick=prev;
   document.getElementById('pvNext').onclick=next;
   document.getElementById('pvBlack').onclick=function(){setBlank(blank==='black'?'':'black');};
-  var nf=22; try{nf=+localStorage.getItem('bridge-ai-nf')||22;}catch(e){}
-  function setNF(v){nf=Math.max(14,Math.min(40,v));document.documentElement.style.setProperty('--nf',nf+'px');try{localStorage.setItem('bridge-ai-nf',nf);}catch(e){}}
-  setNF(nf);
-  document.getElementById('nfMinus').onclick=function(){setNF(nf-2);};
-  document.getElementById('nfPlus').onclick=function(){setNF(nf+2);};
   document.getElementById('pvCur').addEventListener('click',next);
   if(chan) chan.postMessage({t:'hello'});
 }
