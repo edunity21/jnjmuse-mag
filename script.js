@@ -43,15 +43,7 @@
     coverIo.observe($('#cover'));
   }
 
-  /* 3. 페스티벌 고정 버튼: 커버를 지나면 보이고, 특집 안에서는 숨김 */
-  var fab = $('#festFab'), fest = $('#festival'), cover = $('#cover');
-  var fabTick = function () {
-    var y = window.scrollY, past = y > cover.offsetTop + cover.offsetHeight - 200;
-    var r = fest.getBoundingClientRect(), inFest = r.top < window.innerHeight * 0.8 && r.bottom > 0;
-    fab.classList.toggle('show', past && !inFest);
-  };
-  window.addEventListener('scroll', fabTick, { passive: true });
-  fabTick();
+  /* 3. (페스티벌 고정 버튼은 2026-12-04 삭제 — 그 자리에 배경음악 SOUND SHELTER) */
 
   /* 4. 2부 시연 스크롤텔링 */
   var stepImg = $('#stepImg'), stepCap = $('#stepCap'), dots = $$('#stepDots i'), steps = $$('.step');
