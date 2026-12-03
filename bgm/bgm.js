@@ -1,5 +1,5 @@
 /* OPEN SCORE 배경음악 플레이어 — 재생 목록 순서대로 이어 듣고, 끝나면 처음 곡으로
-   음원: "Cafe" by andriih, "Cafe Contemplations" by vinylnoise (모두 Pixabay 라이선스, 출처 표시 의무 없음)
+   음원: andriih "Cafe"·"Hotel Restaurant Cafe Music"·"France Cafe Music", vinylnoise "Cafe Contemplations" (모두 Pixabay 라이선스, 출처 표시 의무 없음)
    사용: <script src="bgm/bgm.js" data-src="bgm/a.mp3,bgm/b.mp3" data-titles="곡1|곡2" data-mode="float"></script>
          data-mode="inline" data-mount="#요소"  → 그 요소 안에 버튼·음량 막대만 넣음 */
 (function () {
