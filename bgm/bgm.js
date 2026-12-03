@@ -89,7 +89,7 @@
     '.osb .osb-mute svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
     '.osb .osb-mute:hover{background:rgba(255,255,255,.14)}',
     '.osb .osb-play:focus-visible,.osb .osb-mute:focus-visible{outline:2px solid #8DC63F;outline-offset:2px}',
-    '.osb .osb-lbl{font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1;white-space:nowrap;padding:0 4px 0 4px}',
+    '.osb .osb-lbl{font-family:var(--en,inherit);font-size:12px;font-weight:800;letter-spacing:.1em;line-height:1;white-space:nowrap;padding:0 4px 0 4px}',
     '.osb .osb-lbl small{display:block;font-size:10px;font-weight:500;letter-spacing:.02em;opacity:.65}',
     '.osb input[type=range]{-webkit-appearance:none;appearance:none;width:92px;height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,35%),rgba(255,255,255,.28) var(--p,35%));outline:none;margin:0 6px 0 0;cursor:pointer}',
     '.osb input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 3px rgba(0,0,0,.25)}',
@@ -117,7 +117,7 @@
   root.setAttribute('role', 'group'); root.setAttribute('aria-label', '배경음악');
   root.innerHTML =
     '<button type="button" class="osb-play" aria-label="배경음악 재생"></button>' +
-    (MODE === 'float' ? '<span class="osb-lbl">사운드 쉘터</span>' : '') +
+    (MODE === 'float' ? '<span class="osb-lbl">SOUND SHELTER</span>' : '') +
     '<span class="osb-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
     '<button type="button" class="osb-mute" aria-label="음소거"></button>' +
     '<input type="range" min="0" max="100" step="1" aria-label="배경음악 음량">';
