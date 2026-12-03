@@ -3,7 +3,9 @@
    사용: <script src="bgm/bgm.js" data-src="bgm/a.mp3,bgm/b.mp3" data-titles="곡1|곡2" data-mode="float"></script>
          data-mode="inline" data-mount="#요소"  → 그 요소 안에 버튼·음량 막대만 넣음
    이어 듣기: ① 슬라이드를 매거진 위에 겹쳐 띄우면(iframe) 매거진의 플레이어를 그대로 같이 써서 끊김 없음
-             ② 같은 탭에서 페이지를 옮기면 듣던 곡·위치에서 자동으로 이어 재생(브라우저가 막으면 첫 클릭·키 입력 때) */
+             ② 같은 탭에서 페이지를 옮기면 듣던 곡·위치에서 자동으로 이어 재생(브라우저가 막으면 첫 클릭·키 입력 때)
+   data-autoplay="1": 접속하자마자 재생 시도 — 브라우저가 소리 자동 재생을 막으면 화면을 처음 누르거나 키를 누를 때 시작
+                     (방문자가 직접 멈추면 그 탭에서는 다시 자동으로 켜지 않음) */
 (function () {
   'use strict';
   var me = document.currentScript;
@@ -15,11 +17,11 @@
   try {
     if (window.parent !== window && window.parent.OpenScoreBGM && window.parent.OpenScoreBGM.on) core = window.parent.OpenScoreBGM;
   } catch (e) { core = null; }
-  if (!core) core = createCore(me.getAttribute('data-src'), me.getAttribute('data-titles'));
+  if (!core) core = createCore(me.getAttribute('data-src'), me.getAttribute('data-titles'), me.getAttribute('data-autoplay') === '1');
   window.OpenScoreBGM = core;
 
   /* ───────── 재생 엔진 ───────── */
-  function createCore(SRC, TITLE_ATTR) {
+  function createCore(SRC, TITLE_ATTR, AUTOPLAY) {
     var KEY = 'openscore-bgm';
     var LIST = SRC.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
     var TITLES = (TITLE_ATTR || '').split('|');
@@ -33,8 +35,8 @@
     var idx = Math.max(0, LIST.map(base).indexOf(pos.s));
     var resumeAt = (LIST.map(base).indexOf(pos.s) >= 0 && pos.t) ? pos.t : 0;
     var audio = new Audio();
-    audio.src = LIST[idx]; audio.loop = LIST.length === 1; audio.preload = pos.p ? 'auto' : 'none';
-    var ctx = null, gain = null, playing = false, fadeT = null, subs = [];
+    audio.src = LIST[idx]; audio.loop = LIST.length === 1; audio.preload = (pos.p || (AUTOPLAY && !pos.u)) ? 'auto' : 'none';
+    var ctx = null, gain = null, playing = false, fadeT = null, subs = [], userPaused = !!pos.u;
 
     function notify() {
       subs.slice().forEach(function (fn) { try { fn(); } catch (e) { off(fn); } });
@@ -44,7 +46,7 @@
     function save() {
       try {
         localStorage.setItem(KEY, JSON.stringify({ v: vol, m: muted }));
-        sessionStorage.setItem(KEY, JSON.stringify({ s: base(LIST[idx]), t: audio.currentTime || resumeAt || 0, p: playing }));
+        sessionStorage.setItem(KEY, JSON.stringify({ s: base(LIST[idx]), t: audio.currentTime || resumeAt || 0, p: playing, u: userPaused }));
       } catch (e) {}
     }
     function level() { return muted ? 0 : vol; }
@@ -93,19 +95,20 @@
     }
     function toggle() { playing ? pause() : play(); }
     // 브라우저가 자동 재생을 막으면, 첫 클릭·터치·키 입력 때 이어서 재생
-    var armed = false;
+    var armed = false, GESTURES = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
     function armResume() {
       if (armed) return; armed = true;
       var go = function (e) {
-        ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, go, true); });
-        armed = false;
         // 플레이어 버튼을 직접 누른 경우는 버튼이 알아서 처리
-        if (e && e.target && e.target.closest && e.target.closest('.osb')) return;
-        if (!playing && wantResume) play();
+        if (e && e.target && e.target.closest && e.target.closest('.osb')) { disarm(); return; }
+        if (e && e.type === 'keydown' && (e.key === 'Escape' || e.ctrlKey || e.metaKey || e.altKey)) return;
+        disarm();
+        if (!playing && wantResume) play(true);   // 아직 권한이 없으면 다음 입력 때 다시 시도
       };
-      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, go, true); });
+      var disarm = function () { GESTURES.forEach(function (ev) { window.removeEventListener(ev, go, true); }); armed = false; };
+      GESTURES.forEach(function (ev) { window.addEventListener(ev, go, true); });
     }
-    var wantResume = !!pos.p;
+    var wantResume = !!pos.p || (AUTOPLAY && !userPaused);
 
     audio.addEventListener('ended', function () {   // 한 곡이 끝나면 다음 곡, 마지막 다음은 첫 곡
       idx = (idx + 1) % LIST.length; resumeAt = 0;
@@ -117,8 +120,8 @@
 
     var api = {
       play: function () { wantResume = false; play(); },
-      pause: function () { wantResume = false; pause(); },
-      toggle: function () { wantResume = false; toggle(); },
+      pause: function () { wantResume = false; userPaused = true; pause(); },
+      toggle: function () { wantResume = false; userPaused = playing; toggle(); },
       isPlaying: function () { return playing; },
       current: function () { return base(LIST[idx]); },
       title: function () { return TITLES[idx] ? TITLES[idx] + ' (Pixabay)' : ''; },
@@ -128,8 +131,8 @@
       toggleMute: function () { muted = !muted; if (playing) setLevel(level(), 200); save(); notify(); },
       on: on, off: off, audio: audio
     };
-    // 같은 탭에서 듣던 음악이 있으면 이 페이지에서도 이어서
-    if (pos.p) {
+    // 같은 탭에서 듣던 음악이 있으면 이어서, 자동 재생 페이지면 접속하자마자
+    if (wantResume) {
       var start = function () { play(true); };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     }
