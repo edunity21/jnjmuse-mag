@@ -1,5 +1,6 @@
-/* OPEN SCORE 배경음악 플레이어 — 음원: "Cafe Contemplations" by vinylnoise (Pixabay 라이선스, 출처 표시 의무 없음)
-   사용: <script src="bgm/bgm.js" data-src="bgm/cafe-contemplations.mp3" data-mode="float"></script>
+/* OPEN SCORE 배경음악 플레이어 — 재생 목록 순서대로 이어 듣고, 끝나면 처음 곡으로
+   음원: "Cafe" by andriih, "Cafe Contemplations" by vinylnoise (모두 Pixabay 라이선스, 출처 표시 의무 없음)
+   사용: <script src="bgm/bgm.js" data-src="bgm/a.mp3,bgm/b.mp3" data-titles="곡1|곡2" data-mode="float"></script>
          data-mode="inline" data-mount="#요소"  → 그 요소 안에 버튼·음량 막대만 넣음 */
 (function () {
   'use strict';
@@ -8,17 +9,34 @@
   var MODE = me.getAttribute('data-mode') || 'float';
   var MOUNT = me.getAttribute('data-mount');
   var KEY = 'openscore-bgm';
-  var saved = {};
+  var LIST = SRC.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+  var TITLES = (me.getAttribute('data-titles') || '').split('|');
+  function base(u) { return u.split('/').pop(); }
+  var saved = {}, pos = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  // 이어 듣기는 같은 창(탭) 안에서만 — 새로 방문하면 항상 첫 곡부터
+  try { pos = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) {}
   var vol = typeof saved.v === 'number' ? saved.v : 0.35;
   var muted = !!saved.m;
 
+  var idx = Math.max(0, LIST.map(base).indexOf(pos.s));
+  var resumeAt = (LIST.map(base).indexOf(pos.s) >= 0 && pos.t) ? pos.t : 0;
   var audio = new Audio();
-  audio.src = SRC; audio.loop = true; audio.preload = 'none';
+  audio.src = LIST[idx]; audio.loop = LIST.length === 1; audio.preload = 'none';
   var ctx = null, gain = null, playing = false, fadeT = null;
 
-  if (saved.s !== SRC.split('/').pop()) saved.t = 0;   // 곡이 바뀌면 이어 듣기 위치 초기화
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: vol, m: muted, s: SRC.split('/').pop(), t: audio.currentTime || saved.t || 0 })); } catch (e) {} }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ v: vol, m: muted }));
+      sessionStorage.setItem(KEY, JSON.stringify({ s: base(LIST[idx]), t: audio.currentTime || resumeAt || 0 }));
+    } catch (e) {}
+  }
+  // 한 곡이 끝나면 다음 곡으로, 마지막 곡 다음은 첫 곡
+  audio.addEventListener('ended', function () {
+    idx = (idx + 1) % LIST.length; resumeAt = 0;
+    audio.src = LIST[idx]; showTitle(); save();
+    if (playing) { var p = audio.play(); if (p && p.catch) p.catch(function () { playing = false; render(); }); }
+  });
   function level() { return muted ? 0 : vol; }
   function setLevel(target, ms) {
     // iOS 사파리는 audio.volume을 바꿀 수 없어 Web Audio 게인으로 조절
@@ -44,7 +62,7 @@
   function play() {
     ensureGraph();
     if (ctx && ctx.state === 'suspended') ctx.resume();
-    if (!audio.currentTime && saved.t) { try { audio.currentTime = saved.t; } catch (e) {} }
+    if (!audio.currentTime && resumeAt) { try { audio.currentTime = resumeAt; } catch (e) {} resumeAt = 0; }
     if (!gain) audio.volume = 0;
     var p = audio.play();
     playing = true; render();
@@ -99,13 +117,17 @@
   root.setAttribute('role', 'group'); root.setAttribute('aria-label', '배경음악');
   root.innerHTML =
     '<button type="button" class="osb-play" aria-label="배경음악 재생"></button>' +
-    (MODE === 'float' ? '<span class="osb-lbl" title="Cafe Contemplations · vinylnoise (Pixabay)">CAFE MUSIC<small>배경음악</small></span>' : '') +
+    (MODE === 'float' ? '<span class="osb-lbl">CAFE MUSIC<small>배경음악</small></span>' : '') +
     '<span class="osb-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
     '<button type="button" class="osb-mute" aria-label="음소거"></button>' +
     '<input type="range" min="0" max="100" step="1" aria-label="배경음악 음량">';
   var bPlay = root.querySelector('.osb-play'), bMute = root.querySelector('.osb-mute'), range = root.querySelector('input');
   range.value = Math.round(vol * 100);
 
+  function showTitle() {
+    var t = TITLES[idx] ? TITLES[idx] + ' (Pixabay)' : '';
+    root.title = t ? '지금 곡: ' + t : '';
+  }
   function render() {
     bPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
     bPlay.setAttribute('aria-label', playing ? '배경음악 일시 정지' : '배경음악 재생');
@@ -127,7 +149,7 @@
   });
   // 슬라이더에 초점이 있을 때 방향키가 슬라이드를 넘기지 않도록 — 초점 벗어나면 원래대로
   range.addEventListener('change', function () { range.blur(); });
-  render();
+  render(); showTitle();
 
   function mount() {
     if (MODE === 'float') { document.body.appendChild(root); document.body.classList.add('osb-pad'); }
@@ -135,5 +157,5 @@
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 
-  window.OpenScoreBGM = { toggle: toggle, play: play, pause: pause, isPlaying: function () { return playing; } };
+  window.OpenScoreBGM = { toggle: toggle, play: play, pause: pause, isPlaying: function () { return playing; }, current: function () { return base(LIST[idx]); }, audio: audio };
 })();
