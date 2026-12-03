@@ -47,7 +47,7 @@ body.idle .bar{opacity:0;transform:translate(-50%,12px);pointer-events:none}
 body.idle .progress{opacity:0}
 
 /* 첫 화면 안내 */
-.hint{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:42;padding:12px 18px;border-radius:14px;background:rgba(20,22,40,.86);font-size:14px;line-height:1.55;text-align:center;transition:opacity .5s;pointer-events:none}
+.hint{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:42;width:max-content;max-width:94vw;padding:12px 18px;border-radius:14px;background:rgba(20,22,40,.86);font-size:14px;line-height:1.55;text-align:center;transition:opacity .5s;pointer-events:none}
 .hint b{display:inline-block;min-width:22px;padding:1px 7px;margin:0 2px;border-radius:6px;background:rgba(255,255,255,.16);font-weight:700}
 .hint.gone{opacity:0}
 .jump{position:fixed;right:22px;top:22px;z-index:42;padding:8px 16px;border-radius:12px;background:rgba(20,22,40,.86);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;display:none}
@@ -105,7 +105,7 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
 <div class="jump" id="jump"></div>
 
 <nav class="bar" id="bar" aria-label="슬라이드 조작">
-  <a href="../#links" title="OPEN SCORE 매거진으로 돌아가기">← OPEN SCORE</a>
+  <a href="../#links" id="backLink" title="OPEN SCORE 매거진으로 돌아가기">← OPEN SCORE</a>
   <span class="sep"></span>
   <button type="button" id="prev" title="이전 (←, PageUp)" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <span class="count" id="count">1 / 10</span>
@@ -290,6 +290,9 @@ document.getElementById('next').onclick=function(e){e.stopPropagation();next();}
 document.getElementById('fsBtn').onclick=function(){toggleFS();};
 document.getElementById('pvBtn').onclick=function(){openPresenter();};
 document.getElementById('gridBtn').onclick=function(){toggleGrid(true);};
+/* 매거진 위에 겹쳐 열렸을 때: '← OPEN SCORE'는 닫기 (배경음악은 매거진에서 계속) */
+var EMBED=null; try{ if(window.parent!==window&&window.parent.OpenScoreSlides) EMBED=window.parent.OpenScoreSlides; }catch(e){}
+document.getElementById('backLink').addEventListener('click',function(e){ if(EMBED){ e.preventDefault(); try{ if(isFS()) exitFS(); }catch(_){} EMBED.close(); } });
 
 /* ── 전체 화면 ── */
 function isFS(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
@@ -369,6 +372,6 @@ render(true);
 window.addEventListener('hashchange',function(){var i=fromHash();if(i!==cur){cur=i;render(false);if(chan)chan.postMessage({t:'go',i:cur});}});
 })();
 </script>
-<script src="../bgm/bgm.js?v=20261204j" data-src="../bgm/cafe-andriih.mp3,../bgm/cafe-contemplations.mp3,../bgm/cafe-hotel-restaurant.mp3,../bgm/cafe-france.mp3,../bgm/jazz-autumn.mp3,../bgm/coffee-shop-warmth.mp3,../bgm/slow-jazz.mp3,../bgm/cafe-music-mfv.mp3,../bgm/bossa-nova-cafe.mp3" data-titles="Cafe · andriih|Cafe Contemplations · vinylnoise|Hotel Restaurant Cafe Music · andriih|France Cafe Music · andriih|Jazz Autumn · vibedepot|Coffee Shop Warmth · alaaezzeddinelbn|Slow Jazz · vibedepot|Cafe Music · music_for_videos|Bossa Nova Cafe · andriih" data-mode="inline" data-mount="#bgmSlot"></script>
+<script src="../bgm/bgm.js?v=20261204k" data-src="../bgm/cafe-andriih.mp3,../bgm/cafe-contemplations.mp3,../bgm/cafe-hotel-restaurant.mp3,../bgm/cafe-france.mp3,../bgm/jazz-autumn.mp3,../bgm/coffee-shop-warmth.mp3,../bgm/slow-jazz.mp3,../bgm/cafe-music-mfv.mp3,../bgm/bossa-nova-cafe.mp3" data-titles="Cafe · andriih|Cafe Contemplations · vinylnoise|Hotel Restaurant Cafe Music · andriih|France Cafe Music · andriih|Jazz Autumn · vibedepot|Coffee Shop Warmth · alaaezzeddinelbn|Slow Jazz · vibedepot|Cafe Music · music_for_videos|Bossa Nova Cafe · andriih" data-mode="inline" data-mount="#bgmSlot"></script>
 </body>
 </html>
