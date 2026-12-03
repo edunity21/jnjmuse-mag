@@ -100,9 +100,16 @@
     '.osb.on .osb-eq{display:inline-flex}',
     '@keyframes osbEq{0%,100%{height:3px}50%{height:12px}}',
     '@media (prefers-reduced-motion:reduce){.osb .osb-eq i{animation:none;height:8px}}',
-    /* 매거진용: 스크롤해도 하단 왼쪽에 고정 */
-    '.osb-float{position:fixed;left:16px;bottom:16px;z-index:45;background:#111;padding:6px 8px 6px 6px;border:2px solid #fff;outline:1px solid #111;box-shadow:0 6px 18px rgba(0,0,0,.18);font-family:var(--kr,inherit)}',
-    '@media (max-width:520px){.osb-float{left:10px;bottom:12px}.osb-float .osb-lbl{display:none}.osb-float input[type=range]{width:74px}}',
+    /* 매거진용: 스크롤해도 오른쪽 아래 고정 — '페스티벌 특집' 버튼이 보이면 그 바로 위로 */
+    ':root{--osb-w:280px;--osb-h:48px}',
+    '.osb-float{position:fixed;right:16px;bottom:16px;z-index:45;box-sizing:border-box;width:var(--osb-w);height:var(--osb-h);transition:bottom .25s ease;background:#111;padding:0 10px 0 6px;border:2px solid #fff;outline:1px solid #111;box-shadow:0 6px 18px rgba(0,0,0,.18);font-family:var(--kr,inherit)}',
+    '.osb-float .osb-play{width:32px;height:32px}',
+    '.osb-float input[type=range]{flex:1;min-width:40px;width:auto;margin:0}',
+    /* '페스티벌 특집' 버튼과 가로·세로 크기를 똑같이 맞춤 */
+    '.fest-fab{box-sizing:border-box;width:var(--osb-w);height:var(--osb-h);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}',
+    '.fest-fab.show ~ .osb-float{bottom:calc(16px + var(--osb-h) + 8px)}',
+    '@media (max-width:520px){:root{--osb-w:180px}.osb-float .osb-lbl{display:none}}',
+    '@media print{.osb-float{display:none!important}}',
     'body.osb-pad{padding-bottom:76px}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
