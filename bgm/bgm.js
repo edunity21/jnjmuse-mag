@@ -1,5 +1,5 @@
-/* OPEN SCORE 배경음악 플레이어 — 쿨재즈 오리지널 곡(저작권 걱정 없는 자체 제작 음원)
-   사용: <script src="bgm/bgm.js" data-src="bgm/open-score-cool.mp3" data-mode="float"></script>
+/* OPEN SCORE 배경음악 플레이어 — 음원: "Cafe Contemplations" by vinylnoise (Pixabay 라이선스, 출처 표시 의무 없음)
+   사용: <script src="bgm/bgm.js" data-src="bgm/cafe-contemplations.mp3" data-mode="float"></script>
          data-mode="inline" data-mount="#요소"  → 그 요소 안에 버튼·음량 막대만 넣음 */
 (function () {
   'use strict';
@@ -17,7 +17,8 @@
   audio.src = SRC; audio.loop = true; audio.preload = 'none';
   var ctx = null, gain = null, playing = false, fadeT = null;
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: vol, m: muted, t: audio.currentTime || saved.t || 0 })); } catch (e) {} }
+  if (saved.s !== SRC.split('/').pop()) saved.t = 0;   // 곡이 바뀌면 이어 듣기 위치 초기화
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: vol, m: muted, s: SRC.split('/').pop(), t: audio.currentTime || saved.t || 0 })); } catch (e) {} }
   function level() { return muted ? 0 : vol; }
   function setLevel(target, ms) {
     // iOS 사파리는 audio.volume을 바꿀 수 없어 Web Audio 게인으로 조절
@@ -98,7 +99,7 @@
   root.setAttribute('role', 'group'); root.setAttribute('aria-label', '배경음악');
   root.innerHTML =
     '<button type="button" class="osb-play" aria-label="배경음악 재생"></button>' +
-    (MODE === 'float' ? '<span class="osb-lbl">COOL JAZZ<small>배경음악</small></span>' : '') +
+    (MODE === 'float' ? '<span class="osb-lbl" title="Cafe Contemplations · vinylnoise (Pixabay)">CAFE MUSIC<small>배경음악</small></span>' : '') +
     '<span class="osb-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
     '<button type="button" class="osb-mute" aria-label="음소거"></button>' +
     '<input type="range" min="0" max="100" step="1" aria-label="배경음악 음량">';
@@ -108,7 +109,7 @@
   function render() {
     bPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
     bPlay.setAttribute('aria-label', playing ? '배경음악 일시 정지' : '배경음악 재생');
-    bPlay.title = playing ? '배경음악 일시 정지' : '배경음악 재생 (쿨재즈)';
+    bPlay.title = playing ? '배경음악 일시 정지' : '배경음악 재생';
     bMute.innerHTML = (muted || vol === 0) ? ICON_MUTE : ICON_VOL;
     bMute.setAttribute('aria-label', muted ? '소리 켜기' : '음소거');
     range.style.setProperty('--p', (muted ? 0 : vol * 100) + '%');
