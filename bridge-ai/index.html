@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BRIDGE-AI 발표 · 제1회 K-교육특별시 중등 수업나눔페스타</title>
+<meta name="description" content="BRIDGE-AI, 디지털과 교육 사이에 다리를 놓습니다 — 2026.12.5.(토) 순천고등학교 수업나눔페스타 발표 슬라이드">
+<meta property="og:title" content="BRIDGE-AI, 디지털과 교육 사이에 다리를 놓습니다">
+<meta property="og:description" content="제1회 K-교육특별시 중등 수업나눔페스타 · 2026.12.5.(토) 순천고등학교">
+<meta property="og:image" content="https://edunity21.github.io/jnjmuse-mag/bridge-ai/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden;overscroll-behavior:none}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+/* ── 무대: 16:9 슬라이드를 화면 가운데에 꽉 차게 ── */
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.deck{position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;background:#fff}
+@supports (height:100dvh){.deck{width:min(100vw,calc(100dvh * 16 / 9))}}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .38s ease;pointer-events:none;-webkit-user-drag:none}
+.deck img.on{opacity:1}
+.deck.instant img{transition:none}
+
+/* 화면 끄기(B) · 흰 화면(W) */
+.blank{position:fixed;inset:0;z-index:30;display:none}
+body.black .blank{display:block;background:#000}
+body.white .blank{display:block;background:#fff}
+
+/* ── 하단 조작 막대 (마우스를 움직이면 나타남) ── */
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(20,22,40,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
+.bar button,.bar a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.14)}
+.bar .count{min-width:74px;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;letter-spacing:.02em;text-align:center;padding:0 6px}
+.bar .sep{width:1px;height:22px;background:rgba(255,255,255,.18);margin:0 4px}
+.bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.idle{cursor:none}
+body.idle .bar{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+
+/* 진행 표시줄 */
+.progress{position:fixed;left:0;bottom:0;height:3px;z-index:41;background:linear-gradient(90deg,#8DC63F,#1FA79B,#2E86DE);transition:width .38s ease,opacity .3s}
+body.idle .progress{opacity:0}
+
+/* 첫 화면 안내 */
+.hint{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:42;padding:12px 18px;border-radius:14px;background:rgba(20,22,40,.86);font-size:14px;line-height:1.55;text-align:center;transition:opacity .5s;pointer-events:none}
+.hint b{display:inline-block;min-width:22px;padding:1px 7px;margin:0 2px;border-radius:6px;background:rgba(255,255,255,.16);font-weight:700}
+.hint.gone{opacity:0}
+.jump{position:fixed;right:22px;top:22px;z-index:42;padding:8px 16px;border-radius:12px;background:rgba(20,22,40,.86);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;display:none}
+.jump.on{display:block}
+
+/* ── 전체 보기(G) ── */
+.grid{position:fixed;inset:0;z-index:50;background:rgba(8,10,22,.94);display:none;overflow:auto;padding:56px 4vw 40px}
+.grid.on{display:block}
+.grid h2{font-size:15px;font-weight:600;opacity:.7;margin-bottom:18px;text-align:center}
+.grid ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;max-width:1500px;margin:0 auto}
+.grid li button{display:block;width:100%;text-align:left;border-radius:10px;padding:6px;background:rgba(255,255,255,.06)}
+.grid li button:hover,.grid li button.cur{background:rgba(141,198,63,.35)}
+.grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#fff}
+.grid span{display:block;font-size:13px;padding:7px 4px 2px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── 발표자 화면(S) ── */
+body.presenter{overflow:auto;background:#0f1124}
+body.presenter .stage,body.presenter .bar,body.presenter .progress,body.presenter .hint,body.presenter .blank{display:none!important}
+.pv{display:none}
+body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px;height:100vh;padding:18px;min-height:560px}
+.pv-head{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pv-time{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.pv-clock{font-size:16px;opacity:.6;font-variant-numeric:tabular-nums}
+.pv-head .sp{flex:1}
+.pv-btn{height:40px;padding:0 16px;border-radius:10px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600}
+.pv-btn:hover{background:rgba(255,255,255,.2)}
+.pv-btn.go{background:#1FA79B}
+.pv-cur{display:flex;flex-direction:column;gap:8px;min-height:0}
+.pv-cur .lbl,.pv-side .lbl{font-size:13px;font-weight:600;opacity:.6}
+.pv-frame{position:relative;width:100%;aspect-ratio:16/9;background:#fff;border-radius:8px;overflow:hidden}
+.pv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pv-frame .end{position:absolute;inset:0;display:none;place-items:center;background:#1a1d36;color:#fff;font-size:18px;font-weight:700}
+.pv-frame.last .end{display:grid}
+.pv-frame.blk::after{content:"화면 꺼짐 (B)";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.82);font-size:22px;font-weight:800}
+.pv-frame.wht::after{content:"흰 화면 (W)";position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.88);color:#111;font-size:22px;font-weight:800}
+.pv-nav{display:flex;gap:8px;align-items:center}
+.pv-nav .pv-count{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-right:auto}
+.pv-side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.pv-notes{flex:1;overflow:auto;background:rgba(255,255,255,.05);border-radius:10px;padding:16px 18px;font-size:var(--nf,22px);line-height:1.6}
+.pv-notes p{position:relative;margin-bottom:.55em;padding-left:1.05em}
+.pv-notes p::before{content:"●";position:absolute;left:0;top:.12em;color:#8DC63F;font-size:.62em}
+.pv-notes .none{opacity:.45;padding:0}
+.pv-notes .none::before{content:none}
+.pv-fs{display:flex;gap:6px;align-items:center}
+@media (max-width:860px){body.presenter .pv{grid-template-columns:1fr;height:auto}}
+@media (max-width:640px){#pvBtn,#fsBtn,.bar .sep,.hint{display:none}.bar{bottom:12px}.bar a,.bar button{padding:0 10px}}
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage" aria-live="polite">
+  <div class="deck" id="deck"></div>
+</main>
+<div class="blank" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+
+<div class="hint" id="hint">
+  클릭커 · <b>→</b><b>←</b> 로 넘깁니다 &nbsp;·&nbsp; <b>F</b> 전체 화면 &nbsp;·&nbsp; <b>S</b> 발표자 화면 &nbsp;·&nbsp; <b>B</b> 화면 끄기 &nbsp;·&nbsp; <b>G</b> 전체 보기
+</div>
+<div class="jump" id="jump"></div>
+
+<nav class="bar" id="bar" aria-label="슬라이드 조작">
+  <a href="../#links" title="OPEN SCORE 매거진으로 돌아가기">← OPEN SCORE</a>
+  <span class="sep"></span>
+  <button type="button" id="prev" title="이전 (←, PageUp)" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="count" id="count">1 / 10</span>
+  <button type="button" id="next" title="다음 (→, PageDown, 스페이스)" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="sep"></span>
+  <button type="button" id="gridBtn" title="전체 보기 (G)" aria-label="전체 보기"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
+  <button type="button" id="pvBtn" title="발표자 화면 새 창 (S)">발표자 화면</button>
+  <button type="button" id="fsBtn" title="전체 화면 (F, F5)">전체 화면</button>
+</nav>
+
+<section class="grid" id="grid" aria-label="슬라이드 전체 보기">
+  <h2>원하는 슬라이드를 누르세요 · Esc·G 닫기</h2>
+  <ol id="gridList"></ol>
+</section>
+
+<section class="pv" id="pv" aria-label="발표자 화면">
+  <div class="pv-head">
+    <span class="pv-time" id="pvTime">00:00</span>
+    <button type="button" class="pv-btn go" id="pvStart">타이머 시작</button>
+    <button type="button" class="pv-btn" id="pvReset">초기화</button>
+    <span class="pv-clock" id="pvClock"></span>
+    <span class="sp"></span>
+    <span class="pv-fs"><button type="button" class="pv-btn" id="nfMinus" aria-label="메모 글자 작게">가−</button><button type="button" class="pv-btn" id="nfPlus" aria-label="메모 글자 크게">가+</button></span>
+    <button type="button" class="pv-btn" id="pvBlack">화면 끄기 B</button>
+  </div>
+  <div class="pv-cur">
+    <span class="lbl">지금 화면</span>
+    <div class="pv-frame" id="pvCurFrame"><img id="pvCur" alt=""></div>
+    <div class="pv-nav">
+      <span class="pv-count" id="pvCount">1 / 10</span>
+      <button type="button" class="pv-btn" id="pvPrev">← 이전</button>
+      <button type="button" class="pv-btn go" id="pvNext">다음 →</button>
+    </div>
+  </div>
+  <div class="pv-side">
+    <span class="lbl">다음 화면</span>
+    <div class="pv-frame" id="pvNextFrame"><img id="pvNextImg" alt=""><div class="end">마지막 슬라이드입니다</div></div>
+    <span class="lbl">발표 메모</span>
+    <div class="pv-notes" id="pvNotes"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+var TITLES=[
+ 'BRIDGE-AI, 디지털과 교육 사이에 다리를 놓습니다.',
+ '악보 앞에서 멈춘 교실 (그림)',
+ '악보 앞에서 멈춘 학생들',
+ '악보 대신 음악적 상상력으로, 학생 모두가 창작에 참여',
+ '동료가 강사인 연구회, 27명 23개교로 확산',
+ '도 단위 공개수업 2회와 수업나눔 페스타 수업 모델 확산',
+ '한 교실의 실천이 시·도로 퍼져 현장에 남았습니다.',
+ '도구는 바뀌어도, 프롬프트를 제대로 다루는 능력을!',
+ '평가의 벽을 직접 만든 플랫폼으로 넘었습니다.',
+ '185시간의 배움을 수업과 동료에게 돌려주었습니다.'
+];
+var NOTES={"1":["먼저 인사드리겠습니다.","안녕하십니까.","'BRIDGE-AI, 디지털과 교육 사이에 다리를 놓습니다'라는 주제로 말씀드리겠습니다."],"2":[],"3":["잠시 음악 수업이 한창인 교실을 떠올려 주시기 바랍니다.","개인 레슨으로 악보가 익숙한 A그룹과, 학교 수업이 음악 경험의 전부인 B그룹이 함께 있습니다.","B그룹의 악보 두려움은 소극적인 참여로, 다시 더 큰 격차로 이어집니다.","그래서 고민했습니다.","악보와 연주의 부담 없이, 음악적 상상력만으로 모두가 참여하는 수업은 불가능할까?"],"4":["해답은 AI 음악 창작이었습니다.","1학기에는 ME프로젝트로 나를 담은 뮤직에세이를,","2학기에는 WE프로젝트로 한 개 모둠이 한 막씩 맡아 학급 뮤지컬을 만들고 있습니다.","사전·사후 설문에서 창작 역량은 2.57에서 3.28로 올랐습니다."],"5":["뜻을 같이하는 음악 교사 모임이 도교육청 디지털수업평가연구회 10개 팀에 선정되었습니다.","회원 모두가 강사가 되어 매월 자기 학교 수업 모델을 발표하고, 지도안을 공유하며 확산하고 있습니다."],"6":["공개수업도 열었습니다.","7월에는 ME 프로젝트로 도 단위 공개수업을,","11월 2차 공개수업에서는 WE 프로젝트를 공개하며,","12월 수업나눔 페스타에서 이 모델을 도내 교사 연수로 넓힙니다."],"7":["한 교실의 실천이 학교와 연구회, 시·도로 퍼졌습니다.","수업 모델 2종과 공동 개발 자료 8종은 설정만 바꾸면 도교육청 AI 계정으로 어느 학교에서나 쓸 수 있습니다."],"8":["그런데 1학기에 쓴 AI 도구보다 나은 것이 벌써 나왔습니다.","그래서 도구보다 프롬프트를 다루는 능력을 가르칩니다.","AI 산출물을 그대로 평가하면 학생이 아니라 AI를 평가하게 됩니다.","음악 개념은 프롬프트 카드에 담고, 음원은 분석표로 비교하게 하며,","수정 이력에 가장 큰 평가 비중을 두었습니다."],"9":["구술 평가는 45분 안에 끝나지 않아 결국 과제형 평가가 되곤 합니다.","이 딜레마를 태블릿 실시간 영상 제출로 풀었습니다.","학생의 구술 발표가 태블릿 카메라에 그대로 담깁니다.","이렇게 개발한 웹 플랫폼이 여덟 종입니다."],"10":["올해 16개 과정, 185시간의 연수를 이수했습니다.","서울대 AIEDAP 마스터교원 연수에 이어,","지금은 도 교육연수원의 50시간 디지털전문가 과정을 밟고 있으며,","연수 이수 후에 곧바로 도내 디지털 연수 강사로 투입됩니다."]};
+var N=TITLES.length, V='20261203';
+function src(i){return 'slides/'+String(i+1).padStart(2,'0')+'.webp?v='+V;}
+
+var body=document.body, deck=document.getElementById('deck');
+var PRESENTER=/[?&]presenter\b/.test(location.search);
+if(PRESENTER) body.classList.add('presenter');
+
+/* 슬라이드 이미지: 처음에 모두 받아 두어 넘길 때 끊김이 없게 */
+var imgs=[];
+for(var i=0;i<N;i++){
+  var im=new Image(); im.src=src(i); im.alt=(i+1)+'. '+TITLES[i]; im.decoding='async'; im.draggable=false;
+  if(!PRESENTER) deck.appendChild(im);
+  imgs.push(im);
+}
+
+var cur=0, blank='';
+var chan=null; try{chan=new BroadcastChannel('bridge-ai-deck');}catch(e){}
+
+function fromHash(){var n=parseInt((location.hash||'').replace('#',''),10);return (n>=1&&n<=N)?n-1:0;}
+
+function render(instant){
+  if(!PRESENTER){
+    if(instant) deck.classList.add('instant');
+    imgs.forEach(function(im,k){im.classList.toggle('on',k===cur);});
+    if(instant) requestAnimationFrame(function(){deck.classList.remove('instant');});
+    document.getElementById('count').textContent=(cur+1)+' / '+N;
+    document.getElementById('progress').style.width=((cur+1)/N*100)+'%';
+  } else {
+    document.getElementById('pvCur').src=src(cur);
+    document.getElementById('pvCur').alt=TITLES[cur];
+    var nf=document.getElementById('pvNextFrame');
+    if(cur<N-1){nf.classList.remove('last');document.getElementById('pvNextImg').src=src(cur+1);document.getElementById('pvNextImg').alt=TITLES[cur+1];}
+    else{nf.classList.add('last');document.getElementById('pvNextImg').removeAttribute('src');}
+    document.getElementById('pvCount').textContent=(cur+1)+' / '+N;
+    var notes=NOTES[String(cur+1)]||[], box=document.getElementById('pvNotes');
+    box.innerHTML='';
+    if(!notes.length){var p=document.createElement('p');p.className='none';p.textContent='(이 슬라이드에는 메모가 없습니다)';box.appendChild(p);}
+    notes.forEach(function(t){var p=document.createElement('p');p.textContent=t;box.appendChild(p);});
+    box.scrollTop=0;
+    var cf=document.getElementById('pvCurFrame');
+    cf.classList.toggle('blk',blank==='black'); cf.classList.toggle('wht',blank==='white');
+  }
+  document.title=(cur+1)+'/'+N+' · BRIDGE-AI 발표';
+  var h='#'+(cur+1); if(location.hash!==h) history.replaceState(null,'',location.pathname+location.search+h);
+  markGrid();
+}
+function setBlank(b,quiet){
+  blank=b; body.classList.toggle('black',b==='black'); body.classList.toggle('white',b==='white');
+  if(PRESENTER) render(true);
+  if(!quiet&&chan) chan.postMessage({t:'blank',b:b});
+}
+function go(i,quiet){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur){return;}
+  cur=i; render(false); startTimerIfNeeded();
+  if(!quiet&&chan) chan.postMessage({t:'go',i:cur});
+}
+function next(){ if(blank){setBlank('');return;} go(cur+1); }
+function prev(){ if(blank){setBlank('');return;} go(cur-1); }
+
+if(chan) chan.onmessage=function(e){
+  var d=e.data||{};
+  if(d.t==='go') go(d.i,true);
+  else if(d.t==='blank') setBlank(d.b,true);
+  else if(d.t==='hello'&&!PRESENTER){chan.postMessage({t:'go',i:cur});chan.postMessage({t:'blank',b:blank});}
+};
+
+/* ── 키보드 · 클릭커 ── */
+var NEXT={ArrowRight:1,ArrowDown:1,PageDown:1,' ':1,Spacebar:1,Enter:1,n:1,N:1,MediaTrackNext:1};
+var PREV={ArrowLeft:1,ArrowUp:1,PageUp:1,Backspace:1,p:1,P:1,MediaTrackPrevious:1};
+var digits='', digitTimer=null, jumpEl=document.getElementById('jump');
+function showJump(){jumpEl.textContent=digits?digits+' →':'';jumpEl.classList.toggle('on',!!digits);}
+function clearDigits(){digits='';showJump();}
+
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var k=e.key;
+  hideHint();
+  if(gridOpen()){
+    if(k==='Escape'||k==='g'||k==='G'){e.preventDefault();toggleGrid(false);}
+    return;
+  }
+  if(/^[0-9]$/.test(k)){
+    digits=(digits+k).slice(-2); showJump();
+    clearTimeout(digitTimer); digitTimer=setTimeout(clearDigits,2500);
+    e.preventDefault(); return;
+  }
+  if(k==='Enter'&&digits){var n=parseInt(digits,10);clearDigits();if(blank)setBlank('');if(n>=1&&n<=N)go(n-1);e.preventDefault();return;}
+  if(e.repeat&&(NEXT[k]||PREV[k])){e.preventDefault();return;}
+  if(NEXT[k]){e.preventDefault();next();return;}
+  if(PREV[k]){e.preventDefault();prev();return;}
+  if(k==='Home'){e.preventDefault();go(0);return;}
+  if(k==='End'){e.preventDefault();go(N-1);return;}
+  if(k==='F5'){e.preventDefault();if(!PRESENTER)enterFS();return;}
+  if(k==='f'||k==='F'){e.preventDefault();toggleFS();return;}
+  if(k==='b'||k==='B'||k==='.'){e.preventDefault();setBlank(blank==='black'?'':'black');return;}
+  if(k==='w'||k==='W'||k===','){e.preventDefault();setBlank(blank==='white'?'':'white');return;}
+  if(k==='s'||k==='S'){e.preventDefault();openPresenter();return;}
+  if(k==='g'||k==='G'){e.preventDefault();toggleGrid(true);return;}
+  if(k==='Escape'){clearDigits();}
+},true);
+
+/* 화면 클릭 = 다음, 휠 · 밀기 */
+document.getElementById('stage').addEventListener('click',function(e){
+  hideHint();
+  if(e.detail>1) return;
+  var r=deck.getBoundingClientRect();
+  if(e.clientX<r.left+r.width*0.18) prev(); else next();
+});
+document.querySelector('.blank').addEventListener('click',function(){setBlank('');});
+var wheelLock=0;
+window.addEventListener('wheel',function(e){
+  if(PRESENTER||gridOpen()) return;
+  var now=Date.now(); if(now<wheelLock||Math.abs(e.deltaY)<8) return;
+  wheelLock=now+450; e.deltaY>0?next():prev();
+},{passive:true});
+var tx=null,ty=null;
+window.addEventListener('touchstart',function(e){if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY;}},{passive:true});
+window.addEventListener('touchend',function(e){
+  if(tx===null||PRESENTER||gridOpen()) return;
+  var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();}
+},{passive:true});
+
+document.getElementById('prev').onclick=function(e){e.stopPropagation();prev();};
+document.getElementById('next').onclick=function(e){e.stopPropagation();next();};
+document.getElementById('fsBtn').onclick=function(){toggleFS();};
+document.getElementById('pvBtn').onclick=function(){openPresenter();};
+document.getElementById('gridBtn').onclick=function(){toggleGrid(true);};
+
+/* ── 전체 화면 ── */
+function isFS(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function enterFS(){
+  var el=document.documentElement;
+  try{var p=(el.requestFullscreen||el.webkitRequestFullscreen).call(el); if(p&&p.catch)p.catch(function(){});}catch(e){}
+  keepAwake();
+}
+function exitFS(){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}}
+function toggleFS(){isFS()?exitFS():enterFS();}
+function syncFSLabel(){document.getElementById('fsBtn').textContent=isFS()?'전체 화면 끝내기':'전체 화면';}
+document.addEventListener('fullscreenchange',syncFSLabel);
+document.addEventListener('webkitfullscreenchange',syncFSLabel);
+
+/* 발표 중 화면이 꺼지지 않게 */
+var lock=null;
+function keepAwake(){try{if('wakeLock' in navigator&&!lock){navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null;});}).catch(function(){});}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&isFS())keepAwake();});
+
+/* ── 마우스를 멈추면 커서와 조작 막대 숨김 ── */
+var idleT=null;
+function wake(){body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(function(){if(!gridOpen())body.classList.add('idle');},2200);}
+['mousemove','mousedown','touchstart'].forEach(function(ev){window.addEventListener(ev,wake,{passive:true});});
+document.getElementById('bar').addEventListener('mouseenter',function(){clearTimeout(idleT);});
+document.getElementById('bar').addEventListener('mouseleave',wake);
+document.addEventListener('keydown',function(){if(!PRESENTER){body.classList.add('idle');}},false);
+wake();
+
+/* ── 첫 안내 ── */
+var hintEl=document.getElementById('hint'), hintT=setTimeout(hideHint,5000);
+function hideHint(){clearTimeout(hintT);hintEl.classList.add('gone');}
+
+/* ── 전체 보기 ── */
+var grid=document.getElementById('grid'), gl=document.getElementById('gridList');
+TITLES.forEach(function(t,k){
+  var li=document.createElement('li'), b=document.createElement('button'), im=document.createElement('img'), s=document.createElement('span');
+  b.type='button'; im.loading='lazy'; im.alt=''; im.src=src(k); s.textContent=(k+1)+'. '+t;
+  b.appendChild(im); b.appendChild(s); b.onclick=function(){toggleGrid(false);if(blank)setBlank('');go(k);};
+  li.appendChild(b); gl.appendChild(li);
+});
+function gridOpen(){return grid.classList.contains('on');}
+function toggleGrid(on){grid.classList.toggle('on',on);if(on){body.classList.remove('idle');markGrid();var c=gl.querySelector('.cur');if(c)c.focus();}else wake();}
+function markGrid(){Array.prototype.forEach.call(gl.querySelectorAll('button'),function(b,k){b.classList.toggle('cur',k===cur);});}
+
+/* ── 발표자 화면 ── */
+function openPresenter(){
+  if(PRESENTER) return;
+  var w=window.open(location.pathname+'?presenter#'+(cur+1),'bridge-ai-presenter','width=1280,height=800');
+  if(!w) alertOnce();
+}
+function alertOnce(){hintEl.innerHTML='팝업이 막혔습니다 · 주소창 오른쪽 팝업 아이콘에서 <b>허용</b> 후 다시 <b>S</b>';hintEl.classList.remove('gone');clearTimeout(hintT);hintT=setTimeout(hideHint,6000);}
+
+var t0=null, acc=0, tick=null;
+function fmt(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function draw(){
+  var el=document.getElementById('pvTime'); if(!el) return;
+  el.textContent=fmt(acc+(t0?Date.now()-t0:0));
+  var d=new Date(); document.getElementById('pvClock').textContent='현재 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function startTimer(){if(t0) return; t0=Date.now(); document.getElementById('pvStart').textContent='일시 정지';}
+function pauseTimer(){if(!t0) return; acc+=Date.now()-t0; t0=null; document.getElementById('pvStart').textContent='타이머 계속';}
+function startTimerIfNeeded(){if(PRESENTER&&!t0&&acc===0)startTimer();}
+if(PRESENTER){
+  tick=setInterval(draw,500); draw();
+  document.getElementById('pvStart').onclick=function(){t0?pauseTimer():startTimer();};
+  document.getElementById('pvReset').onclick=function(){t0=null;acc=0;document.getElementById('pvStart').textContent='타이머 시작';draw();};
+  document.getElementById('pvPrev').onclick=prev;
+  document.getElementById('pvNext').onclick=next;
+  document.getElementById('pvBlack').onclick=function(){setBlank(blank==='black'?'':'black');};
+  var nf=22; try{nf=+localStorage.getItem('bridge-ai-nf')||22;}catch(e){}
+  function setNF(v){nf=Math.max(14,Math.min(40,v));document.documentElement.style.setProperty('--nf',nf+'px');try{localStorage.setItem('bridge-ai-nf',nf);}catch(e){}}
+  setNF(nf);
+  document.getElementById('nfMinus').onclick=function(){setNF(nf-2);};
+  document.getElementById('nfPlus').onclick=function(){setNF(nf+2);};
+  document.getElementById('pvCur').addEventListener('click',next);
+  if(chan) chan.postMessage({t:'hello'});
+}
+
+cur=fromHash();
+render(true);
+window.addEventListener('hashchange',function(){var i=fromHash();if(i!==cur){cur=i;render(false);if(chan)chan.postMessage({t:'go',i:cur});}});
+})();
+</script>
+</body>
+</html>
