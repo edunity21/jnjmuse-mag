@@ -87,7 +87,8 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
 .pv-nav .pv-count{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-right:auto}
 .pv-side{display:flex;flex-direction:column;gap:10px;min-height:0}
 @media (max-width:860px){body.presenter .pv{grid-template-columns:1fr;height:auto}}
-@media (max-width:640px){#pvBtn,#fsBtn,.bar .sep,.hint{display:none}.bar{bottom:12px}.bar a,.bar button{padding:0 10px}}
+@media (max-width:640px){#pvBtn,#fsBtn,.bar .sep,.hint{display:none}.bar{bottom:12px}.bar a,.bar button{padding:0 10px}#bgmSlot input{display:none}}
+#bgmSlot .osb{padding:0 2px}
 </style>
 </head>
 <body>
@@ -99,7 +100,7 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
 <div class="progress" id="progress"></div>
 
 <div class="hint" id="hint">
-  클릭커 · <b>→</b><b>←</b> 로 넘깁니다 &nbsp;·&nbsp; <b>F</b> 전체 화면 &nbsp;·&nbsp; <b>S</b> 발표자 화면 &nbsp;·&nbsp; <b>B</b> 화면 끄기 &nbsp;·&nbsp; <b>G</b> 전체 보기
+  클릭커 · <b>→</b><b>←</b> 로 넘깁니다 &nbsp;·&nbsp; <b>F</b> 전체 화면 &nbsp;·&nbsp; <b>S</b> 발표자 화면 &nbsp;·&nbsp; <b>B</b> 화면 끄기 &nbsp;·&nbsp; <b>M</b> 배경음악 &nbsp;·&nbsp; <b>G</b> 전체 보기
 </div>
 <div class="jump" id="jump"></div>
 
@@ -109,6 +110,8 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
   <button type="button" id="prev" title="이전 (←, PageUp)" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <span class="count" id="count">1 / 10</span>
   <button type="button" id="next" title="다음 (→, PageDown, 스페이스)" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="sep"></span>
+  <span id="bgmSlot" title="배경음악 (M)"></span>
   <span class="sep"></span>
   <button type="button" id="gridBtn" title="전체 보기 (G)" aria-label="전체 보기"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
   <button type="button" id="pvBtn" title="발표자 화면 새 창 (S) · 지금·다음 슬라이드와 타이머">발표자 화면</button>
@@ -127,6 +130,7 @@ body.presenter .pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1
     <button type="button" class="pv-btn" id="pvReset">초기화</button>
     <span class="pv-clock" id="pvClock"></span>
     <span class="sp"></span>
+    <button type="button" class="pv-btn" id="pvBgm">배경음악 M</button>
     <button type="button" class="pv-btn" id="pvBlack">화면 끄기 B</button>
   </div>
   <div class="pv-cur">
@@ -212,12 +216,14 @@ function go(i,quiet){
   if(!quiet&&chan) chan.postMessage({t:'go',i:cur});
 }
 function next(){ if(blank){setBlank('');return;} go(cur+1); }
+function bgmToggle(){ if(PRESENTER){ if(chan) chan.postMessage({t:'bgm'}); } else if(window.OpenScoreBGM) window.OpenScoreBGM.toggle(); }
 function prev(){ if(blank){setBlank('');return;} go(cur-1); }
 
 if(chan) chan.onmessage=function(e){
   var d=e.data||{};
   if(d.t==='go') go(d.i,true);
   else if(d.t==='blank') setBlank(d.b,true);
+  else if(d.t==='bgm'&&!PRESENTER&&window.OpenScoreBGM) window.OpenScoreBGM.toggle();
   else if(d.t==='hello'&&!PRESENTER){chan.postMessage({t:'go',i:cur});chan.postMessage({t:'blank',b:blank});}
 };
 
@@ -253,6 +259,7 @@ document.addEventListener('keydown',function(e){
   if(k==='w'||k==='W'||k===','){e.preventDefault();setBlank(blank==='white'?'':'white');return;}
   if(k==='s'||k==='S'){e.preventDefault();openPresenter();return;}
   if(k==='g'||k==='G'){e.preventDefault();toggleGrid(true);return;}
+  if(k==='m'||k==='M'){e.preventDefault();bgmToggle();return;}
   if(k==='Escape'){clearDigits();}
 },true);
 
@@ -352,6 +359,7 @@ if(PRESENTER){
   document.getElementById('pvPrev').onclick=prev;
   document.getElementById('pvNext').onclick=next;
   document.getElementById('pvBlack').onclick=function(){setBlank(blank==='black'?'':'black');};
+  document.getElementById('pvBgm').onclick=bgmToggle;
   document.getElementById('pvCur').addEventListener('click',next);
   if(chan) chan.postMessage({t:'hello'});
 }
@@ -361,5 +369,6 @@ render(true);
 window.addEventListener('hashchange',function(){var i=fromHash();if(i!==cur){cur=i;render(false);if(chan)chan.postMessage({t:'go',i:cur});}});
 })();
 </script>
+<script src="../bgm/bgm.js?v=20261204" data-src="../bgm/open-score-cool.mp3" data-mode="inline" data-mount="#bgmSlot"></script>
 </body>
 </html>

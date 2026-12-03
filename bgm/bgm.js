@@ -1,0 +1,138 @@
+/* OPEN SCORE 배경음악 플레이어 — 쿨재즈 오리지널 곡(저작권 걱정 없는 자체 제작 음원)
+   사용: <script src="bgm/bgm.js" data-src="bgm/open-score-cool.mp3" data-mode="float"></script>
+         data-mode="inline" data-mount="#요소"  → 그 요소 안에 버튼·음량 막대만 넣음 */
+(function () {
+  'use strict';
+  var me = document.currentScript;
+  var SRC = me.getAttribute('data-src');
+  var MODE = me.getAttribute('data-mode') || 'float';
+  var MOUNT = me.getAttribute('data-mount');
+  var KEY = 'openscore-bgm';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var vol = typeof saved.v === 'number' ? saved.v : 0.35;
+  var muted = !!saved.m;
+
+  var audio = new Audio();
+  audio.src = SRC; audio.loop = true; audio.preload = 'none';
+  var ctx = null, gain = null, playing = false, fadeT = null;
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: vol, m: muted, t: audio.currentTime || saved.t || 0 })); } catch (e) {} }
+  function level() { return muted ? 0 : vol; }
+  function setLevel(target, ms) {
+    // iOS 사파리는 audio.volume을 바꿀 수 없어 Web Audio 게인으로 조절
+    if (gain) {
+      var now = ctx.currentTime; gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(target, now + (ms || 0) / 1000);
+    } else {
+      audio.volume = Math.max(0, Math.min(1, target));
+    }
+  }
+  function ensureGraph() {
+    if (ctx) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      var srcNode = ctx.createMediaElementSource(audio);
+      gain = ctx.createGain(); gain.gain.value = 0;
+      srcNode.connect(gain); gain.connect(ctx.destination);
+    } catch (e) { ctx = null; gain = null; }
+  }
+  function play() {
+    ensureGraph();
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (!audio.currentTime && saved.t) { try { audio.currentTime = saved.t; } catch (e) {} }
+    if (!gain) audio.volume = 0;
+    var p = audio.play();
+    playing = true; render();
+    setLevel(level(), 700);
+    if (p && p.catch) p.catch(function () { playing = false; render(); });
+  }
+  function pause() {
+    playing = false; render();
+    setLevel(0, 450);
+    clearTimeout(fadeT);
+    fadeT = setTimeout(function () { if (!playing) { audio.pause(); save(); } }, 480);
+  }
+  function toggle() { playing ? pause() : play(); }
+  audio.addEventListener('pause', function () { if (playing && !audio.ended) { playing = false; render(); } });
+  window.addEventListener('pagehide', save);
+
+  /* ── 화면 ── */
+  var css = [
+    '.osb{display:flex;align-items:center;gap:6px;font-family:inherit;color:#fff}',
+    '.osb button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}',
+    '.osb .osb-play{width:36px;height:36px;border-radius:50%;background:#fff;color:#111}',
+    '.osb .osb-play svg{width:16px;height:16px;fill:currentColor}',
+    '.osb .osb-mute{width:30px;height:30px;border-radius:6px;opacity:.9}',
+    '.osb .osb-mute svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+    '.osb .osb-mute:hover{background:rgba(255,255,255,.14)}',
+    '.osb .osb-play:focus-visible,.osb .osb-mute:focus-visible{outline:2px solid #8DC63F;outline-offset:2px}',
+    '.osb .osb-lbl{font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.15;white-space:nowrap;padding:0 4px 0 2px}',
+    '.osb .osb-lbl small{display:block;font-size:10px;font-weight:500;letter-spacing:.02em;opacity:.65}',
+    '.osb input[type=range]{-webkit-appearance:none;appearance:none;width:92px;height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,35%),rgba(255,255,255,.28) var(--p,35%));outline:none;margin:0 6px 0 0;cursor:pointer}',
+    '.osb input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 3px rgba(0,0,0,.25)}',
+    '.osb input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:0}',
+    '.osb .osb-eq{display:none;gap:2px;align-items:flex-end;height:12px;margin-left:2px}',
+    '.osb .osb-eq i{width:2px;background:#8DC63F;animation:osbEq .9s ease-in-out infinite}',
+    '.osb .osb-eq i:nth-child(2){animation-delay:.25s}.osb .osb-eq i:nth-child(3){animation-delay:.5s}',
+    '.osb.on .osb-eq{display:inline-flex}',
+    '@keyframes osbEq{0%,100%{height:3px}50%{height:12px}}',
+    '@media (prefers-reduced-motion:reduce){.osb .osb-eq i{animation:none;height:8px}}',
+    /* 매거진용: 스크롤해도 하단 왼쪽에 고정 */
+    '.osb-float{position:fixed;left:16px;bottom:16px;z-index:45;background:#111;padding:6px 8px 6px 6px;border:2px solid #fff;outline:1px solid #111;box-shadow:0 6px 18px rgba(0,0,0,.18);font-family:var(--kr,inherit)}',
+    '@media (max-width:520px){.osb-float{left:10px;bottom:12px}.osb-float .osb-lbl{display:none}.osb-float input[type=range]{width:74px}}',
+    'body.osb-pad{padding-bottom:76px}'
+  ].join('');
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>';
+  var ICON_VOL = '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>';
+  var ICON_MUTE = '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+
+  var root = document.createElement('div');
+  root.className = 'osb' + (MODE === 'float' ? ' osb-float' : '');
+  root.setAttribute('role', 'group'); root.setAttribute('aria-label', '배경음악');
+  root.innerHTML =
+    '<button type="button" class="osb-play" aria-label="배경음악 재생"></button>' +
+    (MODE === 'float' ? '<span class="osb-lbl">COOL JAZZ<small>배경음악</small></span>' : '') +
+    '<span class="osb-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+    '<button type="button" class="osb-mute" aria-label="음소거"></button>' +
+    '<input type="range" min="0" max="100" step="1" aria-label="배경음악 음량">';
+  var bPlay = root.querySelector('.osb-play'), bMute = root.querySelector('.osb-mute'), range = root.querySelector('input');
+  range.value = Math.round(vol * 100);
+
+  function render() {
+    bPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    bPlay.setAttribute('aria-label', playing ? '배경음악 일시 정지' : '배경음악 재생');
+    bPlay.title = playing ? '배경음악 일시 정지' : '배경음악 재생 (쿨재즈)';
+    bMute.innerHTML = (muted || vol === 0) ? ICON_MUTE : ICON_VOL;
+    bMute.setAttribute('aria-label', muted ? '소리 켜기' : '음소거');
+    range.style.setProperty('--p', (muted ? 0 : vol * 100) + '%');
+    root.classList.toggle('on', playing);
+  }
+  bPlay.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+  bMute.addEventListener('click', function (e) { e.stopPropagation(); muted = !muted; if (playing) setLevel(level(), 200); render(); save(); });
+  range.addEventListener('input', function () {
+    vol = range.value / 100; if (vol > 0) muted = false;
+    if (playing) setLevel(level(), 60);
+    render(); save();
+  });
+  ['click', 'keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) {
+    root.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: ev !== 'keydown' && ev !== 'click' });
+  });
+  // 슬라이더에 초점이 있을 때 방향키가 슬라이드를 넘기지 않도록 — 초점 벗어나면 원래대로
+  range.addEventListener('change', function () { range.blur(); });
+  render();
+
+  function mount() {
+    if (MODE === 'float') { document.body.appendChild(root); document.body.classList.add('osb-pad'); }
+    else { (document.querySelector(MOUNT) || document.body).appendChild(root); }
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  window.OpenScoreBGM = { toggle: toggle, play: play, pause: pause, isPlaying: function () { return playing; } };
+})();
