@@ -45,6 +45,14 @@
 
   /* 3. (페스티벌 고정 버튼은 2026-12-04 삭제 — 그 자리에 배경음악 SOUND SHELTER) */
 
+  /* 3-1. 왼쪽 위 OPEN SCORE 로고: 누르면 맨 첫 화면(표지)으로 — 머리글이 sticky라 #top 앵커로는 움직이지 않음 */
+  var logo = $('.header .logo');
+  if (logo) logo.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+
   /* 4. 2부 시연 스크롤텔링 */
   var stepImg = $('#stepImg'), stepCap = $('#stepCap'), dots = $$('#stepDots i'), steps = $$('.step');
   var cur = -1;
