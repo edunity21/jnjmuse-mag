@@ -51,6 +51,7 @@ ol,ul{list-style:none}
 .header-in{max-width:calc(var(--wide) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);height:var(--hh);display:flex;align-items:center;gap:18px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .logo .wm{font-size:17px}
+.logo-img{display:block;height:34px;width:auto}
 .logo-sub{font-family:var(--mono);font-size:9.5px;color:var(--mute);line-height:1.35;border-left:1px solid var(--line);padding-left:10px}
 .nav{margin-left:auto;display:flex;border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;max-width:100%}
 .nav::-webkit-scrollbar{display:none}
@@ -392,6 +393,7 @@ ol,ul{list-style:none}
   body{font-size:15.5px}
   .header-in{gap:10px}
   .logo .wm{font-size:15px}
+  .logo-img{height:30px}
   .logo-sub{display:none}
   .nav a{padding:7px 9px;font-size:12.5px}
   .mast-label{font-size:10px;letter-spacing:.12em}
