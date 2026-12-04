@@ -120,7 +120,8 @@
     };
     var cover = function (d) {
       aPlayer.classList.remove('playing'); aPlayer.style.cursor = '';
-      aPlayer.innerHTML = '<img src="https://i.ytimg.com/vi/' + d.yt + '/maxresdefault.jpg" alt="뮤지컬리너스 ' + d.no + '막 「' + d.title + '」 영상 장면" decoding="async"><span class="play" aria-hidden="true"></span><span class="yt-label">눌러서 재생</span>';
+      var src = d.thumb || ('https://i.ytimg.com/vi/' + d.yt + '/maxresdefault.jpg');   // 유튜브 썸네일이 아직 없는 막은 직접 만든 장면 사진
+      aPlayer.innerHTML = '<img src="' + src + '" alt="뮤지컬리너스 ' + d.no + '막 「' + d.title + '」 영상 장면" decoding="async"><span class="play" aria-hidden="true"></span><span class="yt-label">눌러서 재생</span>';
       thumbFix($('img', aPlayer));
     };
     var setAct = function (i, keepPlaying) {
