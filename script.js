@@ -78,17 +78,82 @@
   }
   if (steps.length) { steps[0].classList.add('on'); dots[0] && dots[0].classList.add('on'); cur = 0; }
 
-  /* 5. 누르면 재생되는 영상 */
-  $$('.yt').forEach(function (b) {
+  /* 5. 누르면 재생되는 영상 — 영상이 시작되면 배경 음악은 잠시 멈춘다 */
+  var hushBGM = function () {
+    try { if (window.OpenScoreBGM && window.OpenScoreBGM.pause) window.OpenScoreBGM.pause(); } catch (e) {}
+  };
+  var embed = function (b, id, label) {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.title = label || '영상';
+    b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
+    b.classList.add('playing'); hushBGM();
+  };
+  $$('.yt:not([data-act-player])').forEach(function (b) {
     b.addEventListener('click', function () {
-      var id = b.getAttribute('data-yt');
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true; f.title = b.getAttribute('aria-label') || '영상';
-      b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
+      embed(b, b.getAttribute('data-yt'), b.getAttribute('aria-label'));
     }, { once: true });
   });
+
+  /* 5-1. 고화질 썸네일이 아직 없는 영상은 기본 썸네일로 바꾼다 */
+  var thumbFix = function (img) {
+    var swap = function () {
+      if (!/maxres/.test(img.src)) return;
+      img.src = img.src.replace(/maxres[^/]*\.jpg/, 'hqdefault.jpg');
+    };
+    var check = function () { if (img.naturalWidth && img.naturalWidth <= 120) swap(); };
+    img.addEventListener('load', check); img.addEventListener('error', swap);
+    if (img.complete) check();
+  };
+  $$('.yt img').forEach(thumbFix);
+
+  /* 5-2. 뮤지컬리너스 6막 전편 — 막을 고르면 같은 화면에서 바뀐다 */
+  var actsBox = $('#acts');
+  if (actsBox) {
+    var aPlayer = $('[data-act-player]', actsBox), aList = $$('.act', actsBox);
+    var aInfo = $('.act-info', actsBox), aPrev = $('#actPrev'), aNext = $('#actNext');
+    var aCur = 0;
+    var glue = function (el, t) {   // 마지막 두 낱말을 붙여 한 글자 줄을 막는다
+      var k = t.lastIndexOf(' ');
+      el.textContent = k > 0 ? t.slice(0, k) + ' ' + t.slice(k + 1) : t;
+    };
+    var cover = function (d) {
+      aPlayer.classList.remove('playing'); aPlayer.style.cursor = '';
+      aPlayer.innerHTML = '<img src="https://i.ytimg.com/vi/' + d.yt + '/maxresdefault.jpg" alt="뮤지컬리너스 ' + d.no + '막 「' + d.title + '」 영상 장면" decoding="async"><span class="play" aria-hidden="true"></span><span class="yt-label">눌러서 재생</span>';
+      thumbFix($('img', aPlayer));
+    };
+    var setAct = function (i, keepPlaying) {
+      i = Math.max(0, Math.min(aList.length - 1, i));
+      var d = aList[i].dataset, wasPlaying = aPlayer.classList.contains('playing');
+      aCur = i;
+      aList.forEach(function (a, k) { a.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      aPlayer.setAttribute('data-yt', d.yt);
+      aPlayer.setAttribute('aria-label', '뮤지컬리너스 ' + d.no + '막 「' + d.title + '」 재생');
+      $('#actNo').textContent = d.no; $('#actTime').textContent = d.time;
+      $('#actTitle').textContent = '「' + d.title + '」';
+      glue($('#actScene'), d.scene); glue($('#actBeat'), d.beat);
+      $('#actGenre').textContent = d.genre; $('#actYt').href = 'https://youtu.be/' + d.yt;
+      aPrev.disabled = i === 0; aNext.disabled = i === aList.length - 1;
+      aInfo.classList.remove('swap'); void aInfo.offsetWidth; aInfo.classList.add('swap');
+      if (wasPlaying && keepPlaying) embed(aPlayer, d.yt, aPlayer.getAttribute('aria-label'));
+      else cover(d);
+    };
+    aPlayer.addEventListener('click', function () {
+      if (!aPlayer.classList.contains('playing')) embed(aPlayer, aPlayer.getAttribute('data-yt'), aPlayer.getAttribute('aria-label'));
+    });
+    aList.forEach(function (a, k) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (k === aCur) { if (!aPlayer.classList.contains('playing')) aPlayer.click(); return; }
+        setAct(k, true);
+        if (window.innerWidth <= 760) aPlayer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+    aPrev.addEventListener('click', function () { setAct(aCur - 1, true); });
+    aNext.addEventListener('click', function () { setAct(aCur + 1, true); });
+    aPrev.disabled = true;
+  }
 
   /* 6. 작품 장면 바꿔 보기 */
   $$('.gal').forEach(function (g) {

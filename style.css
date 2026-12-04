@@ -951,3 +951,61 @@ ol,ul{list-style:none}
 @media (max-width:960px){.qh-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.qh-grid{grid-template-columns:repeat(2,1fr);gap:10px}.qh{padding:10px}}
 @media print{.qh{break-inside:avoid}}
+
+/* 01 뮤지컬리너스 6막 전편 (2026-12-04) */
+.acts{border-top:1px solid #333;margin-top:22px;padding-top:18px}
+.acts-head{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;max-width:780px}
+.acts-head b{font-size:15px;font-weight:900;color:#fff}
+.acts-stage{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:14px;align-items:stretch}
+.acts-stage .yt{margin-top:0;aspect-ratio:16/9}
+.act-info{display:flex;flex-direction:column;gap:6px;border-left:1px solid #333;padding-left:20px;min-width:0}
+.act-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.act-big{font-family:var(--en);font-weight:900;font-size:12px;letter-spacing:.16em;color:#a9c9b9;line-height:1}
+.act-big b{display:inline-block;font-size:64px;letter-spacing:-.03em;line-height:.8;color:#fff;margin-left:8px;vertical-align:-.04em}
+.act-time{font-family:var(--mono);font-size:12px;color:#ddd;border:1px solid #555;padding:2px 8px;white-space:nowrap}
+.act-info .act-title{font-size:23px;font-weight:900;color:#fff;margin-top:10px}
+.act-info .act-scene{font-size:13.5px;font-weight:700;color:#ddd}
+.act-info .act-beat{font-size:13.5px;color:#bbb;line-height:1.7}
+.act-info .act-genre{font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a9c9b9;margin-top:auto;padding-top:10px;border-top:1px dashed #444}
+.act-nav{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.act-nav button{font-size:12.5px;font-weight:700;color:#fff;border:1px solid #555;padding:5px 11px;line-height:1.4;transition:border-color .2s,background .2s}
+.act-nav button:hover:not(:disabled){border-color:#fff;background:#222}
+.act-nav button:disabled{opacity:.3;cursor:default}
+.act-nav a{color:#fff;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+.act-info.swap .act-title,.act-info.swap .act-beat,.act-info.swap .act-big b{animation:actIn .45s ease both}
+@keyframes actIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.acts-list{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px;padding-top:14px;position:relative}
+.acts-list::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,#a9c9b9,#555 60%,#a9c9b9)}
+.acts-list li{position:relative}
+.acts-list li::before{content:"";position:absolute;left:0;top:-18px;width:7px;height:7px;background:#555}
+.acts-list li:has(.act[aria-current="true"])::before{background:#fff}
+.act{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#fff;opacity:.58;transition:opacity .2s}
+.act:hover,.act:focus-visible,.act[aria-current="true"]{opacity:1}
+.act-th{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid #333}
+.act-th img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.act:hover .act-th img{transform:scale(1.04)}
+.act[aria-current="true"] .act-th{border-color:#fff;box-shadow:0 0 0 1px #fff}
+.act[aria-current="true"] .act-th::after{content:"NOW";position:absolute;left:0;top:0;background:#fff;color:var(--ink);font-family:var(--en);font-weight:900;font-size:10px;letter-spacing:.12em;padding:2px 6px}
+.act-n{font-family:var(--en);font-weight:900;font-size:11px;letter-spacing:.06em;color:#a9c9b9;margin-top:7px;white-space:nowrap}
+.act-t{font-size:13px;font-weight:700;line-height:1.4;word-break:keep-all}
+.qh-grid.six{grid-template-columns:repeat(6,1fr)}
+.qh-grid.six .qh b{word-break:keep-all}
+@media (max-width:960px){
+  .acts-stage{grid-template-columns:1.2fr 1fr}
+  .acts-list{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  .acts-list::before,.acts-list li::before{display:none}
+  .qh-grid.six{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .acts-stage{grid-template-columns:1fr;gap:12px}
+  .act-info{border-left:0;padding-left:0}
+  .act-big b{font-size:48px}
+  .act-info .act-title{font-size:20px;margin-top:6px}
+  .acts-list{gap:14px 10px}
+  .qh-grid.six{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  .act-nav{display:none!important}
+  .act{opacity:1}
+  .acts-stage,.acts-list li{break-inside:avoid}
+}

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204">
+<link rel="stylesheet" href="style.css?v=20261204c">
 </head>
 <body>
 
@@ -146,7 +146,7 @@
     <blockquote class="pull"><p>교사는 플랫폼을 짓고,<br>학생은 노래를 짓는다.</p><cite>통제 가능한 AI 창작 — 2030교실에서 '짓다'는 두 번 일어난다</cite></blockquote>
 
     <div class="film">
-      <div class="film-head"><p class="kicker">함께 보는 자료 · 공개수업</p><h3>두 번의 공개수업, 그리고 자료 영상</h3><p>플랫폼을 실제 수업에 적용한 1차·2차 공개수업과, 2차 공개수업에서 학생들과 함께 본 뮤지컬리너스 자료 영상입<span class="nw">니다.</span></p></div>
+      <div class="film-head"><p class="kicker">함께 보는 자료 · 공개수업 · 뮤비컬</p><h3>두 번의 공개수업, 그리고 여섯 막의 뮤비컬</h3><p>플랫폼을 실제 수업에 적용한 1차·2차 공개수업과, 예시 대본의 여섯 넘버를 영상으로 옮긴 뮤지컬리너스 자료 영상 6막 전편입<span class="nw">니다.</span></p></div>
       <div class="film-grid">
         <figure class="film-item">
           <button class="yt" type="button" data-yt="wUJp9OxxG2c" aria-label="1차 공개수업 영상 재생">
@@ -160,14 +160,38 @@
           </button>
           <figcaption><span class="film-no">02</span><b>2차 공개수업</b><span class="film-meta">2026. 11. 20.(금) · 순천승평중학교 음악실 · 뮤지컬리너스</span><a href="https://youtu.be/aAWJo4yTt4I" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></figcaption>
         </figure>
-        <figure class="film-item wide">
-          <button class="yt" type="button" data-yt="JLIcrn6qrR0" aria-label="뮤지컬리너스 자료 영상 1막 중3의 아침 재생">
-            <img src="https://i.ytimg.com/vi/JLIcrn6qrR0/maxresdefault.jpg" alt="뮤지컬리너스 1막 「중3의 아침」 자료 영상 장면" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="yt-label">눌러서 재생</span>
-          </button>
-          <figcaption><span class="film-no">02+</span><b>뮤지컬리너스 자료 영상 · 1막 「중3의 아침」</b><span class="film-meta">2차 공개수업에서 함께 본 수업 자료 · 예시 대본 『찬란하게 빛나는 우리들의 중3 에세이』의 1막 넘버를 영상으로 옮<span class="nw">겼다.</span></span><a href="https://youtu.be/JLIcrn6qrR0" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></figcaption>
-        </figure>
       </div>
-      <p class="film-foot">화면을 누르면 그 자리에서 재생됩니다 · 2차 공개수업 장면의 학생 얼굴은 흐리게 처리했습<span class="nw">니다.</span></p>
+
+      <!-- 뮤지컬리너스 6막 전편 (2026-12-04) -->
+      <div class="acts" id="acts">
+        <div class="acts-head">
+          <span class="film-no">03 · ACT 1–6</span>
+          <b>뮤지컬리너스 자료 영상 · 6막 전편</b>
+          <span class="film-meta">예시 대본 『찬란하게 빛나는 우리들의 중3 에세이』의 여섯 넘버를 영상으로 옮겼다. 아침 8시 알람에서 축제의 밤 피날레까지, 중3의 하루가 여섯 막으로 이어진다. 1막은 2차 공개수업에서 학생들과 함께 <span class="nw">보았다.</span></span>
+        </div>
+        <div class="acts-stage">
+          <button class="yt" type="button" data-yt="JLIcrn6qrR0" data-act-player aria-label="뮤지컬리너스 1막 「중3의 아침」 재생">
+            <img src="https://i.ytimg.com/vi/JLIcrn6qrR0/maxresdefault.jpg" alt="뮤지컬리너스 1막 「중3의 아침」 영상 장면" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="yt-label">눌러서 재생</span>
+          </button>
+          <div class="act-info" aria-live="polite">
+            <p class="act-top"><span class="act-big">ACT<b id="actNo">1</b></span><span class="act-time" id="actTime">08:00 AM</span></p>
+            <h4 class="act-title" id="actTitle">「중3의 아침」</h4>
+            <p class="act-scene" id="actScene">시작되는 우리의 스토리</p>
+            <p class="act-beat" id="actBeat">하루가 열린다. 알람, 늦잠, 서툰 꿈이 적힌 메모지, 그리고 등굣길에서 만나는 친구.</p>
+            <p class="act-genre" id="actGenre">K-Pop Musical / 밝고 힘찬 J-Rock</p>
+            <div class="act-nav"><button type="button" id="actPrev" aria-label="이전 막">← 이전 막</button><button type="button" id="actNext" aria-label="다음 막">다음 막 →</button><a id="actYt" href="https://youtu.be/JLIcrn6qrR0" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div>
+          </div>
+        </div>
+        <ol class="acts-list" aria-label="여섯 막 고르기">
+          <li><a class="act" href="https://youtu.be/JLIcrn6qrR0" target="_blank" rel="noopener" aria-current="true" data-yt="JLIcrn6qrR0" data-no="1" data-time="08:00 AM" data-title="중3의 아침" data-scene="시작되는 우리의 스토리" data-genre="K-Pop Musical / 밝고 힘찬 J-Rock" data-beat="하루가 열린다. 알람, 늦잠, 서툰 꿈이 적힌 메모지, 그리고 등굣길에서 만나는 친구."><span class="act-th"><img src="https://i.ytimg.com/vi/JLIcrn6qrR0/mqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="act-n">1막 · 08:00 AM</span><span class="act-t">중3의 아침</span></a></li>
+          <li><a class="act" href="https://youtu.be/FpD5VlZ6Oyw" target="_blank" rel="noopener" data-yt="FpD5VlZ6Oyw" data-no="2" data-time="10:30 AM" data-title="칠판 위의 걱정들" data-scene="교실, 꿈과 현실 사이" data-genre="Dramatic Musical Ballad" data-beat="성적표 앞에서 마음이 무너진다. 서로 다른 무게의 걱정이 부딪치고, 조심스레 이해가 시작된다."><span class="act-th"><img src="https://i.ytimg.com/vi/FpD5VlZ6Oyw/mqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="act-n">2막 · 10:30 AM</span><span class="act-t">칠판 위의 걱정들</span></a></li>
+          <li><a class="act" href="https://youtu.be/xyZAH31jbbw" target="_blank" rel="noopener" data-yt="xyZAH31jbbw" data-no="3" data-time="12:40 PM" data-title="3소박의 열기" data-scene="우리들의 해방구, 점심시간" data-genre="Funk Pop / Brass Ensemble" data-beat="종이 울리자 세상이 뒤집힌다. 뛰고, 먹고, 웃는 45분 동안만은 모두가 주인공이다."><span class="act-th"><img src="https://i.ytimg.com/vi/xyZAH31jbbw/mqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="act-n">3막 · 12:40 PM</span><span class="act-t">3소박의 열기</span></a></li>
+          <li><a class="act" href="https://youtu.be/LnC09YlXuQw" target="_blank" rel="noopener" data-yt="LnC09YlXuQw" data-no="4" data-time="02:20 PM" data-title="나를 위한 에세이" data-scene="음악실, 나(ME)를 찾는 시간" data-genre="Acoustic Pop Ballad / Lo-fi" data-beat="점수가 없는 수업이 시작된다. 평범한 하루가 노래가 될 수 있다는 것을 처음 알게 된다."><span class="act-th"><img src="https://i.ytimg.com/vi/LnC09YlXuQw/mqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="act-n">4막 · 02:20 PM</span><span class="act-t">나를 위한 에세이</span></a></li>
+          <li><a class="act" href="https://youtu.be/KWUmPhsJRK0" target="_blank" rel="noopener" data-yt="KWUmPhsJRK0" data-no="5" data-time="06:00 PM" data-title="고등학교 검색창" data-scene="고민하는 노을녘" data-genre="Emotional Rock Ballad" data-beat="검색창 앞에서 각자의 두려움이 드러난다. 다른 길을 가는데 같은 자리에 서 있음을 알게 된다."><span class="act-th"><img src="https://i.ytimg.com/vi/KWUmPhsJRK0/mqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="act-n">5막 · 06:00 PM</span><span class="act-t">고등학교 검색창</span></a></li>
+          <li><a class="act" href="https://youtu.be/cfwTT7IwE_w" target="_blank" rel="noopener" data-yt="cfwTT7IwE_w" data-no="6" data-time="축제의 밤" data-title="피날레 — 우리의 3학년이 빛나게" data-scene="영원히 빛날 우리들의 페이지" data-genre="Grand Finale / Broadway Anthem" data-beat="무대가 끝나고 숨을 몰아쉰다. 지나온 시간이 헛되지 않았음을 서로에게 증명한다."><span class="act-th"><img src="https://i.ytimg.com/vi/cfwTT7IwE_w/mqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="act-n">6막 · 축제의 밤</span><span class="act-t">피날레 — 우리의 3학년이 빛나게</span></a></li>
+        </ol>
+      </div>
+      <p class="film-foot">화면을 누르면 그 자리에서 재생됩니다 · 아래 막을 누르면 그 막으로 바뀝니다 · 2차 공개수업 장면의 학생 얼굴은 흐리게 처리했습<span class="nw">니다.</span></p>
     </div>
   </div>
 </section>
@@ -1109,12 +1133,19 @@
       <div><h4>영상과 작품</h4><div class="pills">
         <a href="https://youtu.be/wUJp9OxxG2c" target="_blank" rel="noopener">1차 공개수업</a>
         <a href="https://youtu.be/aAWJo4yTt4I" target="_blank" rel="noopener">2차 공개수업</a>
-        <a href="https://youtu.be/JLIcrn6qrR0" target="_blank" rel="noopener">뮤지컬리너스 1막 「중3의 아침」</a>
         <a href="https://youtu.be/tmQiqYPDi-E" target="_blank" rel="noopener">달빛이 품에 안은 노랫말</a>
         <a href="https://youtu.be/JH1s2zt6rM4" target="_blank" rel="noopener">판문열차</a>
         <a href="https://edunity21.github.io/archive/#morning" target="_blank" rel="noopener">리릭 비디오 모음</a>
         <span class="pill-off">맛있는 질서송 · 0</span>
         <span class="pill-off">무대 영상 · 0</span>
+      </div></div>
+      <div><h4>뮤지컬리너스 6막</h4><div class="pills">
+        <a href="https://youtu.be/JLIcrn6qrR0" target="_blank" rel="noopener">1막 「중3의 아침」</a>
+        <a href="https://youtu.be/FpD5VlZ6Oyw" target="_blank" rel="noopener">2막 「칠판 위의 걱정들」</a>
+        <a href="https://youtu.be/xyZAH31jbbw" target="_blank" rel="noopener">3막 「3소박의 열기」</a>
+        <a href="https://youtu.be/LnC09YlXuQw" target="_blank" rel="noopener">4막 「나를 위한 에세이」</a>
+        <a href="https://youtu.be/KWUmPhsJRK0" target="_blank" rel="noopener">5막 「고등학교 검색창」</a>
+        <a href="https://youtu.be/cfwTT7IwE_w" target="_blank" rel="noopener">6막 「우리의 3학년이 빛나게」</a>
       </div></div>
       <div><h4>더 보기</h4><div class="pills">
         <a href="https://edunity21.github.io/archive/#hub" target="_blank" rel="noopener">단위학교 아카이브</a>
@@ -1125,7 +1156,7 @@
     </div>
 
     <div class="qr-hub" id="qr-hub">
-      <div class="qh-head"><h3>QR로 바로 열기</h3><p>사례집 QR 허브와 같은 주소입니다. 휴대폰 카메라로 비추거나, 화면에서 QR을 누르면 열립니다.</p></div>
+      <div class="qh-head"><h3>QR로 바로 열기</h3><p>사례집 QR 허브의 주소에 뮤지컬리너스 6막 영상을 더했습니다. 휴대폰 카메라로 비추거나, 화면에서 QR을 누르면 열립니다.</p></div>
       <h4>플랫폼</h4>
       <div class="qh-grid">
         <a class="qh" href="https://edunity21.github.io/musicalinus/" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/jcT/BYfkG6aort05EXbrZMuwQ+JB/qqr+AI+wCqFeCUyjRyVNuQD4v+oSYvbeXCfEUlHHCfbYzNiua6z1lCZFNs3pIm2zrQqeM/+AB0TF/4sWtwQg8autBPhdKELe60A3ME+9gv6ISZgA=="></span><b>뮤지컬리너스</b><span class="qh-u">edunity21.github.io/musicalinus/</span></a>
@@ -1138,9 +1169,17 @@
       <div class="qh-grid">
         <a class="qh" href="https://youtu.be/wUJp9OxxG2c" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/jkj/BBw0G6svLt0sVXbrwAuwXx5B/qqr+ADbwBKpyWkam1N+7nbG4jlu790DZKg5oFcj40iKp6YKOOxLR9JJbVK5LhSCNTCvPRW/4Bg9Ff4XupwTxMZuvqfldOTCq6Czw8FX7q/4ASJAA=="></span><b>1차 공개수업</b><span class="qh-u">youtu.be/wUJp9OxxG2c</span></a>
         <a class="qh" href="https://youtu.be/aAWJo4yTt4I" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/mvz/BQw0G6Pxrt1B4XbqhEuwSQ1B/qqr+AQEABejq7XK03lnbdTmIhV0J6yEeckxoFWqnTtJQX1XvpmcU4o0+Q6wTZL0jssTXpv+AByvHP45GrQXjcbuo9fjdfTCa6H028FyXHf5VGaAA=="></span><b>2차 공개수업</b><span class="qh-u">youtu.be/aAWJo4yTt4I</span></a>
-        <a class="qh" href="https://youtu.be/JLIcrn6qrR0" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/nUT/BTbUG65yLt04JXboocuwTkNB/qqr+ALmgB2ZQg0RRF9eeEa5QJeABh5bFGCarmw2lh3exVE2aJNUNglIGklyILAWxPexH79/QBhfG/5QOqQWXkTuheP5ddghK6xmkMFDnGv4cOxAA=="></span><b>1막 「중3의 아침」</b><span class="qh-u">youtu.be/JLIcrn6qrR0</span></a>
         <a class="qh" href="https://youtu.be/tmQiqYPDi-E" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/mPz/BQwkG6Jprt1JaXbrhUuwTQlB/qqr+AUkABe5qbXK8n/lfcRqMhVw56zEOUkxoFemuT1JY013nZEeEylQ/c6pTYrsDssT2pv+ABSvHP47GrQWrcbusdfjdcTC66B02cFyVXf5VHYAA=="></span><b>달빛이 품에 안은 노랫말</b><span class="qh-u">youtu.be/tmQiqYPDi-E</span></a>
         <a class="qh" href="https://youtu.be/JH1s2zt6rM4" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/jOL/BD8kG6q2rt0kXXbr0AuwU1JB/qqr+AHawBKiS2lTzW+/9vZa6rFqr1kDZak5IFSvpUyIxbYqDefJR9A9TZOwLgiC9TyPvVX+YBA9Ff4zupwT1MZuryfldOTC66CzxcFb7a/4AWJAA=="></span><b>판문열차</b><span class="qh-u">youtu.be/JH1s2zt6rM4</span></a>
+      </div>
+      <h4>뮤지컬리너스 6막</h4>
+      <div class="qh-grid six">
+        <a class="qh" href="https://youtu.be/JLIcrn6qrR0" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/nUT/BTbUG65yLt04JXboocuwTkNB/qqr+ALmgB2ZQg0RRF9eeEa5QJeABh5bFGCarmw2lh3exVE2aJNUNglIGklyILAWxPexH79/QBhfG/5QOqQWXkTuheP5ddghK6xmkMFDnGv4cOxAA=="></span><b>1막 「중3의 아침」</b><span class="qh-u">youtu.be/JLIcrn6qrR0</span></a>
+        <a class="qh" href="https://youtu.be/FpD5VlZ6Oyw" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/n0b/BSXEG65jLt0wLXboscuwTs9B/qqr+APngB2YQg3QYn+faFY5QNdEhpobVfGSrmx6th3ep1EmaLBXFqhsPolrIDgOgPsxG79/QBjfG/5SOqQUfkTuhGP5dcwh663mlMFDn0v4cK1AA=="></span><b>2막 「칠판 위의 걱정들」</b><span class="qh-u">youtu.be/FpD5VlZ6Oyw</span></a>
+        <a class="qh" href="https://youtu.be/xyZAH31jbbw" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/ioD/BC80G6qvLt0s1XbqwAuwW5pB/qqr+ADrwBKiS2nyj0295/5Q6r1q79lHZCk5IFcvx06Ix4YKHsZKJ7BtT5KxLgSS8TivPRW+4BC9Ff43upwS1MZur6fldKDCq6Ezw8Ff56/4QTPAA=="></span><b>3막 「3소박의 열기」</b><span class="qh-u">youtu.be/xyZAH31jbbw</span></a>
+        <a class="qh" href="https://youtu.be/LnC09YlXuQw" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/lpD/BS8kG6L5Lt1BYXbqhUuwQYFB/qqr+AQ0ABeri7Wg90+lfVxqKtk0p6zEeVgxoFQq3T1LAG13ipGcE0hE88+ozZzszs9T3pu/ABwvHP5bGrQVjcbuqNfjdeDC66H028F6Xlf5VHcAA=="></span><b>4막 「나를 위한 에세이」</b><span class="qh-u">youtu.be/LnC09YlXuQw</span></a>
+        <a class="qh" href="https://youtu.be/KWUmPhsJRK0" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/pcb/BYj0G66Zrt12lXbqUkuwRPtB/qqr+AbeQBrAbr7SX7zVoliNxmtjiv2RLY6qzeKbPCE6r6KofoTt9Jq7tDnsmN2m53FKGYf/wBvRE/7s2qwQwEQurwP3dGIZC6wFHsFFqov4k3JgA=="></span><b>5막 「고등학교 검색창」</b><span class="qh-u">youtu.be/KWUmPhsJRK0</span></a>
+        <a class="qh" href="https://youtu.be/cfwTT7IwE_w" target="_blank" rel="noopener"><span class="qh-code" data-n="29" data-m="/lHD/BS0kG6Jgrt1J6XbqlUuwSQFB/qqr+AcEABepC7WrtkllbEx8MtU0Z6jEeUkxoFVquztLY31njbKeM4J01Y6ozRz8QsPTWtv+gBSvHP57GrQUjcbuo1fjdaTCa6F028F+WHf5FGeAA=="></span><b>6막 「우리의 3학년이 빛나게」</b><span class="qh-u">youtu.be/cfwTT7IwE_w</span></a>
       </div>
       <h4>더 보기</h4>
       <div class="qh-grid">
@@ -1182,6 +1221,6 @@
 
 <script src="bgm/bgm.js?v=20261204l" data-autoplay="1" data-src="bgm/cafe-andriih.mp3,bgm/cafe-hotel-restaurant.mp3,bgm/cafe-france.mp3,bgm/jazz-autumn.mp3,bgm/coffee-shop-warmth.mp3,bgm/slow-jazz.mp3,bgm/cafe-music-mfv.mp3,bgm/bossa-nova-cafe.mp3" data-titles="Cafe · andriih|Hotel Restaurant Cafe Music · andriih|France Cafe Music · andriih|Jazz Autumn · vibedepot|Coffee Shop Warmth · alaaezzeddinelbn|Slow Jazz · vibedepot|Cafe Music · music_for_videos|Bossa Nova Cafe · andriih" data-mode="float"></script>
 <script src="bridge-ai/embed.js?v=20261204"></script>
-<script src="script.js?v=20261204b"></script>
+<script src="script.js?v=20261204c"></script>
 </body>
 </html>
